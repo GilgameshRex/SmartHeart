@@ -119,10 +119,10 @@ export default function LifeQuizSection({
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div>
             <p className="text-sm font-semibold text-amber-300 mb-2">
-              步驟 01 · 3 分鐘居家生活情境測驗
+              第一步 · 約 3 分鐘居家生活情境測驗
             </p>
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white text-balance">
-              先了解生活習慣，再為您配對最適合的智慧家庭方案
+              先了解家庭成員與生活需求，不熟悉數位工具也可由門市或電話協助
             </h2>
           </div>
 
@@ -368,7 +368,7 @@ export default function LifeQuizSection({
                   {/* Government Subsidy & Long-Term Care Guidance */}
                   <div className="p-4 sm:p-5 rounded-lg bg-[#1C1A17] border border-[#3A342B]">
                     <p className="text-sm font-bold text-white mb-2">
-                      初步補助資格與長照資源引導（門市可協助試算說明）
+                      節能家電補助、貨物稅退稅與高齡照護資源資訊
                     </p>
                     <ul className="space-y-2 text-sm text-slate-300 list-disc pl-5">
                       {profile.subsidyGuidance.map((item) => (
@@ -378,7 +378,7 @@ export default function LifeQuizSection({
                       ))}
                     </ul>
                     <p className="mt-3 pt-3 border-t border-[#3A342B] text-xs text-slate-400 leading-relaxed">
-                      說明：相關政府節能補助、貨物稅減免及長照特約輔具資源均依主管機關規定及個別資格辦理，不視為直接提供的折扣或保證取得的收益。
+                      說明：實際資格依主管機關規定辦理；安裝後第 7 天及第 30 天提供使用關懷，並可預約免消費舊家電回收服務。
                     </p>
                   </div>
                 </div>
@@ -404,9 +404,9 @@ export default function LifeQuizSection({
               {!bookingResult ? (
                 <form onSubmit={handleBookingSubmit} className="space-y-4">
                   <div>
-                    <h3 className="text-lg font-bold text-white">預約門市 Smart Living Lab 體驗</h3>
+                    <h3 className="text-lg font-bold text-white">預約 Digital City 門市顧問體驗</h3>
                     <p className="text-sm text-slate-300 mt-1">
-                      預約後立即產生專屬代碼，門市將為您預留體驗區與對應顧問。
+                      預約後立即產生專屬代碼，門市將透過智慧排隊分流與 AI 對話摘要預先為您備妥體驗。
                     </p>
                   </div>
 

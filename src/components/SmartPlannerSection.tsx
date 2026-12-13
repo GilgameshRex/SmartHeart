@@ -8,7 +8,7 @@ import {
 } from '../data/smartHeartData';
 import { speakTraditionalChinese } from '../utils/speech';
 
-export type PlannerSubscriptionChoice = 'none' | 'basic_monthly' | 'premier_monthly' | 'premier_annual';
+export type PlannerAddOnChoice = 'none' | 'lighting_elder' | 'lighting_whole' | 'rental_audio';
 
 interface SmartPlannerSectionProps {
   seniorMode: boolean;
@@ -17,7 +17,7 @@ interface SmartPlannerSectionProps {
     quiz: QuizState;
     version: number;
   };
-  onSyncToPricing: (deviceCount: number, hardwareSubtotal: number, subChoice: PlannerSubscriptionChoice) => void;
+  onSyncToPricing: (deviceCount: number, hardwareSubtotal: number, addOnChoice: PlannerAddOnChoice) => void;
 }
 
 const STEP_LABELS = [
@@ -30,7 +30,7 @@ const STEP_LABELS = [
 export function calculateSetupFee(deviceCount: number): number {
   if (deviceCount <= 0) return 0;
   if (deviceCount <= 5) return 1200;
-  return Math.min(3600, 1200 + (deviceCount - 5) * 200);
+  return Math.min(3200, 1200 + (Math.min(deviceCount, 15) - 5) * 200);
 }
 
 export default function SmartPlannerSection({
@@ -54,7 +54,7 @@ export default function SmartPlannerSection({
     EXPERIENCE_PACKAGES[externalConfig.packageKey].scripts[0].id
   );
   const [includeHomeSurvey, setIncludeHomeSurvey] = useState<boolean>(true);
-  const [subChoice, setSubChoice] = useState<PlannerSubscriptionChoice>('basic_monthly');
+  const [addOnChoice, setAddOnChoice] = useState<PlannerAddOnChoice>('lighting_elder');
   const [copied, setCopied] = useState(false);
 
   const resetQuantitiesForPackage = (key: PackageKey) => {
@@ -93,15 +93,6 @@ export default function SmartPlannerSection({
   const qualifiesSurveyOffset = hardwareSubtotal + setupFee >= 2500;
   const surveyFeeNet = !includeHomeSurvey ? 0 : qualifiesSurveyOffset ? 0 : 800;
 
-  const subscriptionPrice =
-    subChoice === 'basic_monthly'
-      ? 99
-      : subChoice === 'premier_monthly'
-      ? 399
-      : subChoice === 'premier_annual'
-      ? 3990
-      : 0;
-
   const oneTimeTotal = hardwareSubtotal + setupFee + surveyFeeNet;
 
   const handleSelectPackage = (key: PackageKey) => {
@@ -134,23 +125,23 @@ export default function SmartPlannerSection({
             ).toLocaleString('zh-TW')}`
         ),
       `硬體預估小計：NT$ ${hardwareSubtotal.toLocaleString('zh-TW')}`,
-      `智慧全屋連網設定費：NT$ ${setupFee.toLocaleString('zh-TW')}`,
-      `到府場勘與評估費：${
+      `智慧家電連網設定費（上限 15 台 / $3,200）：NT$ ${setupFee.toLocaleString('zh-TW')}`,
+      `到府診斷費：${
         !includeHomeSurvey
           ? '未加購'
           : qualifiesSurveyOffset
           ? 'NT$ 0（滿 $2,500 已折抵 $800）'
           : 'NT$ 800'
       }`,
-      `一次性總計：NT$ ${oneTimeTotal.toLocaleString('zh-TW')}`,
-      `Home++ 訂閱方案：${
-        subChoice === 'none'
-          ? '暫不訂閱'
-          : subChoice === 'basic_monthly'
-          ? '基礎會員 $99 / 月'
-          : subChoice === 'premier_monthly'
-          ? '尊榮會員 $399 / 月（需連續 12 個月）'
-          : '尊榮會員 $3,990 / 年'
+      `本次商品與連網設定總計：NT$ ${oneTimeTotal.toLocaleString('zh-TW')}`,
+      `搭配服務洽詢：${
+        addOnChoice === 'none'
+          ? '暫不加選'
+          : addOnChoice === 'lighting_elder'
+          ? 'Home++ 銀髮安心照明整合（預約共同場勘）'
+          : addOnChoice === 'lighting_whole'
+          ? 'Home++ 全屋智慧照明整合（統一報價驗收）'
+          : '門市活動影音電器租賃服務（單次／月租／企業契約）'
       }`,
     ].join('\n');
 
@@ -596,10 +587,10 @@ export default function SmartPlannerSection({
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                   <h3 className={`font-bold text-white ${seniorMode ? 'text-2xl' : 'text-xl'}`}>
-                    Step 4：整合報價單試算（硬體 + 全屋連網設定 + Home++ 訂閱）
+                    Step 4：整合報價單試算（硬體 + 到府診斷 + 連網設定費）
                   </h3>
                   <p className="text-sm text-slate-300 mt-1">
-                    清楚透明呈現每一項硬體與加值服務費，無隱藏費用。
+                    清楚呈現每項硬體與加值服務費（跨品牌整合以支援 Matter 或相容技術設備為限）。
                   </p>
                 </div>
 
@@ -657,14 +648,16 @@ export default function SmartPlannerSection({
                         </tr>
                         <tr className="bg-[#141E2E]">
                           <td className="py-3 px-4 font-semibold text-sky-200">
-                            階段二：智慧全屋連網設定包
+                            智慧家電連網設定服務
                           </td>
                           <td className="py-3 px-4 text-right text-xs text-slate-300 tabular-nums">
                             {totalDeviceCount === 0
                               ? '0 台'
                               : totalDeviceCount <= 5
                               ? '基礎包（5 台內）'
-                              : `含 ${totalDeviceCount} 台（上限 $3,600）`}
+                              : totalDeviceCount > 15
+                              ? `單次標準上限 15 台（已選擇 ${totalDeviceCount} 台）`
+                              : `含 ${totalDeviceCount} 台（上限 $3,200）`}
                           </td>
                           <td className="py-3 px-4 text-right font-semibold text-white tabular-nums">
                             {setupFee.toLocaleString('zh-TW')}
@@ -681,37 +674,53 @@ export default function SmartPlannerSection({
                       onChange={(e) => setIncludeHomeSurvey(e.target.checked)}
                       className="w-4 h-4 accent-[#2DD4BF]"
                     />
-                    包含階段一「專人到府 Wi-Fi 與動線場勘評估」（$800，滿 $2,500 可全額折抵）
+                    包含「到府精準診斷與相容性評估」（$800，購買符合條件商品或設定滿 $2,500 可折抵）
                   </label>
                 </div>
 
-                {/* Right: Home++ Selector & Grand Total */}
+                {/* Right: Home++ Lighting & Rental Pairing + Total */}
                 <div className="lg:col-span-5 rounded-xl bg-[#141E2E] border border-slate-700/80 p-6 flex flex-col justify-between space-y-6">
                   <div>
                     <p className="text-sm font-bold text-white mb-3">
-                      階段三：搭配「揪感心 Home++」維護訂閱
+                      搭配預約：多元收益與異業整合服務
                     </p>
                     <div className="space-y-2">
                       {(
                         [
-                          { id: 'basic_monthly', label: '基礎會員 $99 / 月', desc: '遠端技術支援 + 耗材提醒 + 集點折抵' },
-                          { id: 'premier_monthly', label: '尊榮會員 $399 / 月', desc: '含年度健檢 + $1,000 回購券 + 免費舊機回收（須連訂 12 個月）' },
-                          { id: 'premier_annual', label: '尊榮年繳 $3,990 / 年', desc: '現省 $798，依合約約定立即享有年度權益' },
-                          { id: 'none', label: '暫不加入訂閱', desc: '僅計入硬體與一次性全屋連網設定費' },
-                        ] as { id: PlannerSubscriptionChoice; label: string; desc: string }[]
+                          {
+                            id: 'lighting_elder',
+                            label: 'Home++ 銀髮安心照明整合',
+                            desc: '人體感應、夜間安全照明，設計師與工程專員共同場勘統一報價',
+                          },
+                          {
+                            id: 'lighting_whole',
+                            label: 'Home++ 全屋智慧照明／情境軌道燈',
+                            desc: '語音控制與智慧調光整合，建立正式契約與施工驗收紀錄',
+                          },
+                          {
+                            id: 'rental_audio',
+                            label: '門市活動影音電器租賃洽詢',
+                            desc: '行動音響、麥克風、混音器（單次／月租／企業年度契約）',
+                          },
+                          {
+                            id: 'none',
+                            label: '僅評估本次家電與連網設定',
+                            desc: '單純計算本次硬體與連網設定費用',
+                          },
+                        ] as { id: PlannerAddOnChoice; label: string; desc: string }[]
                       ).map((opt) => (
                         <button
                           key={opt.id}
                           type="button"
-                          onClick={() => setSubChoice(opt.id)}
+                          onClick={() => setAddOnChoice(opt.id)}
                           className={`btn-float w-full text-left p-3 rounded-lg border cursor-pointer ${
-                            subChoice === opt.id
+                            addOnChoice === opt.id
                               ? 'bg-[#0F766E] text-white border-[#2DD4BF]/60'
                               : 'bg-[#1B2638] text-slate-200 border-slate-700 hover:border-sky-400/60'
                           }`}
                         >
-                          <p className="text-sm font-semibold tabular-nums">{opt.label}</p>
-                          <p className={`text-xs mt-0.5 ${subChoice === opt.id ? 'text-teal-100' : 'text-slate-400'}`}>
+                          <p className="text-sm font-semibold">{opt.label}</p>
+                          <p className={`text-xs mt-0.5 ${addOnChoice === opt.id ? 'text-teal-100' : 'text-slate-400'}`}>
                             {opt.desc}
                           </p>
                         </button>
@@ -721,27 +730,27 @@ export default function SmartPlannerSection({
 
                   <div className="pt-4 border-t border-slate-700 space-y-2">
                     <div className="flex justify-between text-sm text-slate-300">
-                      <span>硬體與一次性設定總計</span>
+                      <span>硬體與連網設定預估總計</span>
                       <span className="font-bold text-white text-lg tabular-nums">
                         NT$ {oneTimeTotal.toLocaleString('zh-TW')}
                       </span>
                     </div>
-                    <div className="flex justify-between text-sm text-slate-300">
-                      <span>Home++ 維護訂閱</span>
-                      <span className="font-semibold text-[#5EEAD4] tabular-nums">
-                        {subChoice === 'none'
-                          ? 'NT$ 0'
-                          : subChoice === 'premier_annual'
-                          ? `NT$ ${subscriptionPrice.toLocaleString('zh-TW')} / 年`
-                          : `NT$ ${subscriptionPrice.toLocaleString('zh-TW')} / 月`}
+                    <div className="flex justify-between text-xs text-slate-400">
+                      <span>加選整合服務</span>
+                      <span className="font-medium text-[#5EEAD4]">
+                        {addOnChoice === 'none'
+                          ? '無'
+                          : addOnChoice === 'rental_audio'
+                          ? '門市電器租賃方案'
+                          : 'Home++ 全屋照明共同場勘'}
                       </span>
                     </div>
                     <button
                       type="button"
-                      onClick={() => onSyncToPricing(totalDeviceCount, hardwareSubtotal, subChoice)}
+                      onClick={() => onSyncToPricing(totalDeviceCount, hardwareSubtotal, addOnChoice)}
                       className="btn-float w-full mt-3 px-4 py-3 text-sm font-semibold text-white bg-[#0F766E] hover:bg-[#115E59] border border-[#2DD4BF]/35 rounded-lg cursor-pointer"
                     >
-                      帶入下方試算器檢視點數折抵與完整權益
+                      帶入下方試算器檢視連網計費、照明與租賃試算
                     </button>
                   </div>
                 </div>

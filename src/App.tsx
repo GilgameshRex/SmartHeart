@@ -5,7 +5,7 @@ import HeroSection from './components/HeroSection';
 import LifeQuizSection from './components/LifeQuizSection';
 import OmoJourneySection from './components/OmoJourneySection';
 import PricingCalculatorSection from './components/PricingCalculatorSection';
-import SmartPlannerSection, { PlannerSubscriptionChoice } from './components/SmartPlannerSection';
+import SmartPlannerSection, { PlannerAddOnChoice } from './components/SmartPlannerSection';
 import { PackageKey, QuizState } from './data/smartHeartData';
 
 export default function App() {
@@ -31,12 +31,12 @@ export default function App() {
   const [syncedPricing, setSyncedPricing] = useState<{
     deviceCount: number;
     hardwareSubtotal: number;
-    subChoice: PlannerSubscriptionChoice;
+    addOnChoice: PlannerAddOnChoice;
     version: number;
   }>({
     deviceCount: 7,
-    hardwareSubtotal: 25660,
-    subChoice: 'basic_monthly',
+    hardwareSubtotal: 29400,
+    addOnChoice: 'lighting_elder',
     version: 0,
   });
 
@@ -69,12 +69,12 @@ export default function App() {
   const handleSyncPlannerToPricing = (
     deviceCount: number,
     hardwareSubtotal: number,
-    subChoice: PlannerSubscriptionChoice
+    addOnChoice: PlannerAddOnChoice
   ) => {
     setSyncedPricing((prev) => ({
       deviceCount,
       hardwareSubtotal,
-      subChoice,
+      addOnChoice,
       version: prev.version + 1,
     }));
     scrollToSection('pricing');

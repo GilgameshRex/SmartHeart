@@ -84,9 +84,9 @@ export default function HeroSection({ fontSize, onChangeFontSize, onStartQuiz }:
         {/* Reading & Accessibility Toolbar */}
         <div className="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-slate-800">
           <div className="flex items-center gap-2 text-xs sm:text-sm text-slate-300">
-            <span className="font-semibold text-white">SmartHeart 智慧生活顧問平台</span>
+            <span className="font-semibold text-white">全國電子 · SmartHeart 智慧生活顧問平台</span>
             <span aria-hidden="true">·</span>
-            <span>門市體驗 · 到府場勘 · 全屋連網 · Home++ 維護</span>
+            <span>讓科技更簡單，讓服務更有溫度</span>
           </div>
 
           <FontSizeSlider fontSize={fontSize} onChangeFontSize={onChangeFontSize} />
@@ -97,13 +97,13 @@ export default function HeroSection({ fontSize, onChangeFontSize, onStartQuiz }:
           <div className="lg:col-span-6 flex flex-col justify-between">
             <div>
               <p className="text-sm font-semibold text-[#5EEAD4] mb-3">
-                揪感心的智慧居家顧問服務
+                科技有智慧 · 服務有溫度 · 生活更揪感心
               </p>
               <h1 className="font-bold tracking-tight text-white text-balance leading-[1.2] text-3xl sm:text-[2.75rem]">
-                買對、裝好、有人教，讓全家安心住進智慧生活
+                讓科技更簡單，把專業顧問與溫暖服務帶進每個家
               </h1>
               <p className="mt-5 text-slate-300 leading-relaxed max-w-xl text-base sm:text-lg">
-                我們把複雜的跨品牌規格轉化為淺白生活情境：先線上 3 分鐘問診，再到門市實機體驗與專人到府量測，最後由工程師一站式連網並附上大字體語音指令卡，長輩也能輕鬆用。
+                以 65 歲以上銀髮族與重視生活品質的家庭為核心：先完成約 3 分鐘線上問診，再到 Digital City 門市透過 AI 機器人、智慧型儀表板與真人顧問體驗，搭配到府量測、15 台內全屋連網、Home++ 智慧照明整合及活動電器租賃服務。
               </p>
             </div>
 
@@ -120,7 +120,7 @@ export default function HeroSection({ fontSize, onChangeFontSize, onStartQuiz }:
                 href="#pricing"
                 className="btn-float inline-flex items-center justify-center px-4 py-3.5 text-base font-medium text-[#5EEAD4] hover:text-teal-200 underline underline-offset-4 rounded-lg whitespace-nowrap shrink-0"
               >
-                試算服務費與 Home++ 訂閱
+                試算連網設定、照明與電器租賃
               </a>
             </div>
           </div>
@@ -261,24 +261,24 @@ export default function HeroSection({ fontSize, onChangeFontSize, onStartQuiz }:
         {/* Full-Width 4-Column Service Snapshot Strip below Hero */}
         <div className="mt-10 pt-8 border-t border-slate-800 grid grid-cols-2 lg:grid-cols-4 gap-6">
           <div>
-            <p className="text-xs font-medium text-slate-400">線上與門市諮詢</p>
+            <p className="text-xs font-medium text-slate-400">線上與門市初步諮詢</p>
             <p className="mt-1 text-xl font-bold text-white tabular-nums">NT$ 0 免費問診</p>
-            <p className="mt-1 text-xs text-slate-300">3 分鐘產出生活型態代碼與補助指引</p>
+            <p className="mt-1 text-xs text-slate-300">Digital City 門市 5 個自助接觸點分流體驗</p>
           </div>
           <div>
-            <p className="text-xs font-medium text-slate-400">到府場勘與全屋評估</p>
+            <p className="text-xs font-medium text-slate-400">到府精準診斷評估</p>
             <p className="mt-1 text-xl font-bold text-white tabular-nums">NT$ 800（滿額折抵）</p>
-            <p className="mt-1 text-xs text-slate-300">方案或設定滿 $2,500 全額折抵 $800</p>
+            <p className="mt-1 text-xs text-slate-300">符合條件商品或設定滿 $2,500 全額折抵</p>
           </div>
           <div>
-            <p className="text-xs font-medium text-slate-400">智慧全屋連網設定包</p>
-            <p className="mt-1 text-xl font-bold text-white tabular-nums">NT$ 1,200 – 3,600</p>
-            <p className="mt-1 text-xs text-slate-300">含 5 台裝置，跨品牌 Matter 整合封頂計價</p>
+            <p className="text-xs font-medium text-slate-400">智慧家電連網設定</p>
+            <p className="mt-1 text-xl font-bold text-white tabular-nums">NT$ 1,200 – 3,200</p>
+            <p className="mt-1 text-xs text-slate-300">含 5 台設備，單次標準上限 15 台封頂計價</p>
           </div>
           <div>
-            <p className="text-xs font-medium text-slate-400">Home++ 智慧維護訂閱</p>
-            <p className="mt-1 text-xl font-bold text-white tabular-nums">NT$ 99 / 月起</p>
-            <p className="mt-1 text-xs text-slate-300">遠端支援、點數折抵月費與年度到府健檢</p>
+            <p className="text-xs font-medium text-slate-400">多元加值商業服務</p>
+            <p className="mt-1 text-xl font-bold text-white tabular-nums">智慧照明 · 電器租賃</p>
+            <p className="mt-1 text-xs text-slate-300">Home++ 照明整合、影音租賃與免消費回收</p>
           </div>
         </div>
       </div>
