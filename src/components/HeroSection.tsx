@@ -79,12 +79,12 @@ export default function HeroSection({ fontSize, onChangeFontSize, onStartQuiz }:
   };
 
   return (
-    <section id="top" className="border-b border-slate-200/80 bg-white">
+    <section id="top" className="border-b border-slate-800 bg-[#111B24] text-slate-100">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-12 lg:pt-8 lg:pb-16">
         {/* Reading & Accessibility Toolbar */}
-        <div className="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-slate-100">
-          <div className="flex items-center gap-2 text-xs sm:text-sm text-slate-600">
-            <span className="font-medium text-[#0F2936]">SmartHeart 智慧生活顧問平台</span>
+        <div className="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-slate-800">
+          <div className="flex items-center gap-2 text-xs sm:text-sm text-slate-300">
+            <span className="font-semibold text-white">SmartHeart 智慧生活顧問平台</span>
             <span aria-hidden="true">·</span>
             <span>門市體驗 · 到府場勘 · 全屋連網 · Home++ 維護</span>
           </div>
@@ -96,13 +96,13 @@ export default function HeroSection({ fontSize, onChangeFontSize, onStartQuiz }:
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
           <div className="lg:col-span-6 flex flex-col justify-between">
             <div>
-              <p className="text-sm font-semibold text-[#0D7377] mb-3">
+              <p className="text-sm font-semibold text-[#5EEAD4] mb-3">
                 揪感心的智慧居家顧問服務
               </p>
-              <h1 className="font-bold tracking-tight text-[#0F2936] text-balance leading-[1.2] text-3xl sm:text-[2.75rem]">
+              <h1 className="font-bold tracking-tight text-white text-balance leading-[1.2] text-3xl sm:text-[2.75rem]">
                 買對、裝好、有人教，讓全家安心住進智慧生活
               </h1>
-              <p className="mt-5 text-slate-600 leading-relaxed max-w-xl text-base sm:text-lg">
+              <p className="mt-5 text-slate-300 leading-relaxed max-w-xl text-base sm:text-lg">
                 我們把複雜的跨品牌規格轉化為淺白生活情境：先線上 3 分鐘問診，再到門市實機體驗與專人到府量測，最後由工程師一站式連網並附上大字體語音指令卡，長輩也能輕鬆用。
               </p>
             </div>
@@ -111,14 +111,14 @@ export default function HeroSection({ fontSize, onChangeFontSize, onStartQuiz }:
               <button
                 type="button"
                 onClick={onStartQuiz}
-                className="btn-float inline-flex items-center justify-center gap-2 px-6 py-3.5 text-base font-semibold text-white bg-[#0D7377] hover:bg-[#0A5A5E] rounded-lg whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0D7377]"
+                className="btn-float inline-flex items-center justify-center gap-2 px-6 py-3.5 text-base font-semibold text-white bg-[#0F766E] hover:bg-[#115E59] border border-[#2DD4BF]/35 rounded-lg whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5EEAD4]"
               >
                 開始 3 分鐘生活情境測驗
                 <ArrowRight className="w-4 h-4" />
               </button>
               <a
                 href="#pricing"
-                className="btn-float inline-flex items-center justify-center px-4 py-3.5 text-base font-medium text-[#145374] hover:text-[#0D7377] underline underline-offset-4 rounded-lg whitespace-nowrap shrink-0"
+                className="btn-float inline-flex items-center justify-center px-4 py-3.5 text-base font-medium text-[#5EEAD4] hover:text-teal-200 underline underline-offset-4 rounded-lg whitespace-nowrap shrink-0"
               >
                 試算服務費與 Home++ 訂閱
               </a>
@@ -127,18 +127,18 @@ export default function HeroSection({ fontSize, onChangeFontSize, onStartQuiz }:
 
           {/* Interactive Smart Living Lab Blueprint Preview */}
           <div className="lg:col-span-6 flex flex-col">
-            <div className="flex-1 rounded-xl border border-slate-200 bg-[#F6F9FA] p-5 sm:p-6 flex flex-col justify-between">
+            <div className="flex-1 rounded-xl border border-slate-700/80 bg-[#182632] p-5 sm:p-6 flex flex-col justify-between">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                 <div>
-                  <h2 className="text-base font-semibold text-[#0F2936]">
+                  <h2 className="text-base font-semibold text-white">
                     Smart Living Lab 情境預覽
                   </h2>
-                  <p className="text-xs text-slate-500 mt-0.5">
+                  <p className="text-xs text-slate-400 mt-0.5">
                     點擊切換居家情境，體驗跨裝置聯動效果
                   </p>
                 </div>
 
-                <div className="flex items-center gap-1 p-1 bg-white border border-slate-200 rounded-lg">
+                <div className="flex items-center gap-1 p-1 bg-[#0F1922] border border-slate-700 rounded-lg">
                   {(Object.keys(LAB_SCENES) as LabSceneKey[]).map((key) => (
                     <button
                       key={key}
@@ -146,8 +146,8 @@ export default function HeroSection({ fontSize, onChangeFontSize, onStartQuiz }:
                       onClick={() => setActiveScene(key)}
                       className={`btn-float px-2.5 py-1 text-xs font-medium rounded-md whitespace-nowrap shrink-0 cursor-pointer ${
                         activeScene === key
-                          ? 'bg-[#0F2936] text-white'
-                          : 'text-slate-600 hover:text-slate-900'
+                          ? 'bg-[#0F766E] text-white'
+                          : 'text-slate-300 hover:text-white'
                       }`}
                     >
                       {LAB_SCENES[key].label}
@@ -156,45 +156,41 @@ export default function HeroSection({ fontSize, onChangeFontSize, onStartQuiz }:
                 </div>
               </div>
 
-              {/* Crisp Architectural Floorplan SVG */}
-              <div className="relative rounded-lg bg-white border border-slate-200/80 p-4 my-1">
+              {/* Crisp Dark-Blueprint Architectural Floorplan SVG */}
+              <div className="relative rounded-lg bg-[#0F1922] border border-slate-700/80 p-4 my-1">
                 <svg
                   viewBox="0 0 400 210"
                   role="img"
                   aria-label={`${scene.label} 居家設備配置圖`}
                   className="w-full h-auto"
                 >
-                  {/* Outer Walls */}
                   <rect
                     x="14"
                     y="14"
                     width="372"
                     height="182"
                     rx="6"
-                    fill="#F8FAFB"
-                    stroke="#CBD5E1"
+                    fill="#14202B"
+                    stroke="#334155"
                     strokeWidth="2"
                   />
-                  {/* Interior Partitions */}
-                  <line x1="165" y1="14" x2="165" y2="115" stroke="#CBD5E1" strokeWidth="1.5" />
-                  <line x1="14" y1="115" x2="120" y2="115" stroke="#CBD5E1" strokeWidth="1.5" />
-                  <line x1="255" y1="115" x2="386" y2="115" stroke="#CBD5E1" strokeWidth="1.5" />
+                  <line x1="165" y1="14" x2="165" y2="115" stroke="#334155" strokeWidth="1.5" />
+                  <line x1="14" y1="115" x2="120" y2="115" stroke="#334155" strokeWidth="1.5" />
+                  <line x1="255" y1="115" x2="386" y2="115" stroke="#334155" strokeWidth="1.5" />
 
-                  {/* Room Labels */}
-                  <text x="26" y="34" fontSize="11" fill="#64748B" fontWeight="600">
+                  <text x="26" y="34" fontSize="11" fill="#94A3B8" fontWeight="600">
                     主臥／長輩房
                   </text>
-                  <text x="180" y="34" fontSize="11" fill="#64748B" fontWeight="600">
+                  <text x="180" y="34" fontSize="11" fill="#94A3B8" fontWeight="600">
                     客廳公共區
                   </text>
-                  <text x="26" y="136" fontSize="11" fill="#64748B" fontWeight="600">
+                  <text x="26" y="136" fontSize="11" fill="#94A3B8" fontWeight="600">
                     玄關大門
                   </text>
-                  <text x="268" y="136" fontSize="11" fill="#64748B" fontWeight="600">
+                  <text x="268" y="136" fontSize="11" fill="#94A3B8" fontWeight="600">
                     衛浴／書房區
                   </text>
 
-                  {/* Connection Lines from Hub */}
                   {scene.activeZones.map((zone) => {
                     const cx = zone.x * 3.8 + 10;
                     const cy = zone.y * 1.9 + 10;
@@ -205,39 +201,37 @@ export default function HeroSection({ fontSize, onChangeFontSize, onStartQuiz }:
                         y1="105"
                         x2={cx}
                         y2={cy}
-                        stroke="#0D7377"
-                        strokeOpacity="0.3"
+                        stroke="#2DD4BF"
+                        strokeOpacity="0.45"
                         strokeDasharray="4 3"
                         strokeWidth="1.5"
                       />
                     );
                   })}
 
-                  {/* Central Matter Hub */}
-                  <circle cx="215" cy="105" r="14" fill="#0F2936" />
+                  <circle cx="215" cy="105" r="14" fill="#0F766E" stroke="#5EEAD4" strokeWidth="1.5" />
                   <text x="215" y="109" textAnchor="middle" fontSize="8.5" fill="#FFFFFF" fontWeight="600">
                     Matter
                   </text>
 
-                  {/* Active Device Nodes */}
                   {scene.activeZones.map((zone) => {
                     const cx = zone.x * 3.8 + 10;
                     const cy = zone.y * 1.9 + 10;
                     return (
                       <g key={zone.id}>
-                        <circle cx={cx} cy={cy} r="7" fill="#0D7377" />
-                        <circle cx={cx} cy={cy} r="11" fill="none" stroke="#0D7377" strokeOpacity="0.35" strokeWidth="1.5" />
+                        <circle cx={cx} cy={cy} r="7" fill="#2DD4BF" />
+                        <circle cx={cx} cy={cy} r="11" fill="none" stroke="#2DD4BF" strokeOpacity="0.4" strokeWidth="1.5" />
                         <rect
                           x={cx - 46}
                           y={cy + 13}
                           width="92"
                           height="24"
                           rx="4"
-                          fill="#FFFFFF"
-                          stroke="#CBD5E1"
+                          fill="#1E293B"
+                          stroke="#475569"
                           strokeWidth="1"
                         />
-                        <text x={cx} y={cy + 27} textAnchor="middle" fontSize="8.5" fill="#0F2936" fontWeight="600">
+                        <text x={cx} y={cy + 27} textAnchor="middle" fontSize="8.5" fill="#F8FAFC" fontWeight="600">
                           {zone.name}
                         </text>
                       </g>
@@ -246,15 +240,15 @@ export default function HeroSection({ fontSize, onChangeFontSize, onStartQuiz }:
                 </svg>
               </div>
 
-              <div className="mt-4 pt-3 border-t border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="mt-4 pt-3 border-t border-slate-700/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="text-sm font-semibold text-[#0F2936]">{scene.title}</p>
-                  <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">{scene.description}</p>
+                  <p className="text-sm font-semibold text-white">{scene.title}</p>
+                  <p className="text-xs text-slate-300 mt-0.5 leading-relaxed">{scene.description}</p>
                 </div>
                 <button
                   type="button"
                   onClick={handleVoiceDemo}
-                  className="btn-float inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-[#0D7377] bg-white border border-[#0D7377]/30 hover:bg-[#0D7377]/5 rounded-lg whitespace-nowrap shrink-0 cursor-pointer"
+                  className="btn-float inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-[#5EEAD4] bg-[#0F1922] border border-[#2DD4BF]/40 hover:bg-[#132933] rounded-lg whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   {isSpeaking ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
                   {isSpeaking ? '停止語音示範' : '試聽語音提示'}
@@ -265,26 +259,26 @@ export default function HeroSection({ fontSize, onChangeFontSize, onStartQuiz }:
         </div>
 
         {/* Full-Width 4-Column Service Snapshot Strip below Hero */}
-        <div className="mt-10 pt-8 border-t border-slate-200/80 grid grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="mt-10 pt-8 border-t border-slate-800 grid grid-cols-2 lg:grid-cols-4 gap-6">
           <div>
-            <p className="text-xs font-medium text-slate-500">線上與門市諮詢</p>
-            <p className="mt-1 text-xl font-bold text-[#0F2936] tabular-nums">NT$ 0 免費問診</p>
-            <p className="mt-1 text-xs text-slate-600">3 分鐘產出生活型態代碼與補助指引</p>
+            <p className="text-xs font-medium text-slate-400">線上與門市諮詢</p>
+            <p className="mt-1 text-xl font-bold text-white tabular-nums">NT$ 0 免費問診</p>
+            <p className="mt-1 text-xs text-slate-300">3 分鐘產出生活型態代碼與補助指引</p>
           </div>
           <div>
-            <p className="text-xs font-medium text-slate-500">到府場勘與全屋評估</p>
-            <p className="mt-1 text-xl font-bold text-[#0F2936] tabular-nums">NT$ 800（滿額折抵）</p>
-            <p className="mt-1 text-xs text-slate-600">方案或設定滿 $2,500 全額折抵 $800</p>
+            <p className="text-xs font-medium text-slate-400">到府場勘與全屋評估</p>
+            <p className="mt-1 text-xl font-bold text-white tabular-nums">NT$ 800（滿額折抵）</p>
+            <p className="mt-1 text-xs text-slate-300">方案或設定滿 $2,500 全額折抵 $800</p>
           </div>
           <div>
-            <p className="text-xs font-medium text-slate-500">智慧全屋連網設定包</p>
-            <p className="mt-1 text-xl font-bold text-[#0F2936] tabular-nums">NT$ 1,200 – 3,600</p>
-            <p className="mt-1 text-xs text-slate-600">含 5 台裝置，跨品牌 Matter 整合封頂計價</p>
+            <p className="text-xs font-medium text-slate-400">智慧全屋連網設定包</p>
+            <p className="mt-1 text-xl font-bold text-white tabular-nums">NT$ 1,200 – 3,600</p>
+            <p className="mt-1 text-xs text-slate-300">含 5 台裝置，跨品牌 Matter 整合封頂計價</p>
           </div>
           <div>
-            <p className="text-xs font-medium text-slate-500">Home++ 智慧維護訂閱</p>
-            <p className="mt-1 text-xl font-bold text-[#0F2936] tabular-nums">NT$ 99 / 月起</p>
-            <p className="mt-1 text-xs text-slate-600">遠端支援、點數折抵月費與年度到府健檢</p>
+            <p className="text-xs font-medium text-slate-400">Home++ 智慧維護訂閱</p>
+            <p className="mt-1 text-xl font-bold text-white tabular-nums">NT$ 99 / 月起</p>
+            <p className="mt-1 text-xs text-slate-300">遠端支援、點數折抵月費與年度到府健檢</p>
           </div>
         </div>
       </div>

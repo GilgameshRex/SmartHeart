@@ -13,7 +13,7 @@
 
   /* Comfortable high-legibility spacing when user slides to larger font sizes */
   html.senior-mode body {
-    color: #0F172A;
+    color: #F1F5F9;
     letter-spacing: 0.015em;
     line-height: 1.75;
   }
@@ -38,7 +38,7 @@ input[type="range"].smart-slider {
   appearance: none;
   height: 8px;
   border-radius: 999px;
-  background: #DCE5E8;
+  background: #334155;
   outline: none;
 }
 
@@ -48,9 +48,9 @@ input[type="range"].smart-slider::-webkit-slider-thumb {
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: #0D7377;
-  border: 3px solid #FFFFFF;
-  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
+  background: #2DD4BF;
+  border: 3px solid #0F172A;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
   cursor: pointer;
   transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -66,12 +66,12 @@ input[type="range"].smart-slider::-webkit-slider-thumb:hover {
 
 .btn-float:not(:disabled):hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 18px -6px rgba(15, 41, 54, 0.18);
+  box-shadow: 0 10px 22px -6px rgba(0, 0, 0, 0.45);
 }
 
 .btn-float:not(:disabled):active {
   transform: translateY(0);
-  box-shadow: 0 2px 6px -2px rgba(15, 41, 54, 0.14);
+  box-shadow: 0 2px 6px -2px rgba(0, 0, 0, 0.35);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -165,18 +165,18 @@ export default function SmartPlannerSection({
   };
 
   return (
-    <section id="planner" className="py-16 lg:py-20 bg-[#ECF2F8] border-b border-slate-300/70">
+    <section id="planner" className="py-16 lg:py-20 bg-[#131C2B] text-slate-100 border-b border-slate-700/70">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
           <div>
-            <p className="text-sm font-semibold text-[#0D7377] mb-2">
+            <p className="text-sm font-semibold text-sky-300 mb-2">
               SmartPlanner 門市 Copilot 互動體驗
             </p>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0F2936] text-balance">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white text-balance">
               4 步模擬門市顧問平板：配置設備、預覽腳本與即時報價
             </h2>
           </div>
-          <p className="text-sm text-slate-600 max-w-md">
+          <p className="text-sm text-slate-300 max-w-md">
             在門市由顧問與您共看螢幕操作，也能在家先試算房間需要幾台設備與整體預算。
           </p>
         </div>
@@ -196,10 +196,10 @@ export default function SmartPlannerSection({
                 onClick={() => setStep(stepNum)}
                 className={`btn-float px-4 py-3 rounded-lg border text-left text-sm font-semibold whitespace-nowrap truncate cursor-pointer ${
                   active
-                    ? 'bg-[#0F2936] text-white border-[#0F2936]'
+                    ? 'bg-[#0F766E] text-white border-[#2DD4BF]/60'
                     : completed
-                    ? 'bg-white text-[#0D7377] border-[#0D7377]/40 hover:border-[#0D7377]'
-                    : 'bg-white text-slate-600 border-slate-200 hover:border-slate-300'
+                    ? 'bg-[#1B2638] text-[#5EEAD4] border-teal-700/60 hover:border-[#2DD4BF]'
+                    : 'bg-[#1B2638] text-slate-300 border-slate-700/80 hover:border-sky-400/50'
                 }`}
               >
                 {label}
@@ -209,22 +209,22 @@ export default function SmartPlannerSection({
         </div>
 
         {/* Main Workspace Frame */}
-        <div className="bg-white rounded-xl border border-slate-200 p-6 sm:p-8">
+        <div className="bg-[#1B2638] rounded-xl border border-slate-700/80 p-6 sm:p-8">
           {/* STEP 1 */}
           {step === 1 && (
             <div className="space-y-8">
               <div>
-                <h3 className={`font-bold text-[#0F2936] ${seniorMode ? 'text-2xl' : 'text-xl'}`}>
+                <h3 className={`font-bold text-white ${seniorMode ? 'text-2xl' : 'text-xl'}`}>
                   Step 1：確認空間坪數、居住成員與預期預算
                 </h3>
-                <p className="text-sm text-slate-600 mt-1">
+                <p className="text-sm text-slate-300 mt-1">
                   SmartPlanner 會根據這三項條件為您建議合適的體驗包與建議設備數量。
                 </p>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div>
-                  <label className="block text-sm font-semibold text-[#0F2936] mb-2">居住房型</label>
+                  <label className="block text-sm font-semibold text-sky-200 mb-2">居住房型</label>
                   <div className="space-y-2">
                     {QUIZ_OPTIONS.homeTypes.map((opt) => (
                       <button
@@ -233,8 +233,8 @@ export default function SmartPlannerSection({
                         onClick={() => setHomeType(opt.id)}
                         className={`btn-float w-full text-left px-4 py-3 rounded-lg border text-sm cursor-pointer ${
                           homeType === opt.id
-                            ? 'bg-[#0D7377] text-white border-[#0D7377] font-semibold'
-                            : 'bg-[#F8FAFB] text-slate-800 border-slate-200 hover:border-[#0D7377]'
+                            ? 'bg-[#0F766E] text-white border-[#2DD4BF]/60 font-semibold'
+                            : 'bg-[#141E2E] text-slate-200 border-slate-700/70 hover:border-sky-400/60'
                         }`}
                       >
                         {opt.label}
@@ -244,7 +244,7 @@ export default function SmartPlannerSection({
                 </div>
 
                 <div>
-                  <label className="block text-sm font-semibold text-[#0F2936] mb-2">成員結構</label>
+                  <label className="block text-sm font-semibold text-sky-200 mb-2">成員結構</label>
                   <div className="space-y-2">
                     {QUIZ_OPTIONS.households.map((opt) => (
                       <button
@@ -253,8 +253,8 @@ export default function SmartPlannerSection({
                         onClick={() => setHousehold(opt.id)}
                         className={`btn-float w-full text-left px-4 py-3 rounded-lg border text-sm cursor-pointer ${
                           household === opt.id
-                            ? 'bg-[#0D7377] text-white border-[#0D7377] font-semibold'
-                            : 'bg-[#F8FAFB] text-slate-800 border-slate-200 hover:border-[#0D7377]'
+                            ? 'bg-[#0F766E] text-white border-[#2DD4BF]/60 font-semibold'
+                            : 'bg-[#141E2E] text-slate-200 border-slate-700/70 hover:border-sky-400/60'
                         }`}
                       >
                         {opt.label}
@@ -264,7 +264,7 @@ export default function SmartPlannerSection({
                 </div>
 
                 <div>
-                  <label className="block text-sm font-semibold text-[#0F2936] mb-2">預算範圍</label>
+                  <label className="block text-sm font-semibold text-sky-200 mb-2">預算範圍</label>
                   <div className="space-y-2">
                     {QUIZ_OPTIONS.budgets.map((opt) => (
                       <button
@@ -273,8 +273,8 @@ export default function SmartPlannerSection({
                         onClick={() => setBudget(opt.id)}
                         className={`btn-float w-full text-left px-4 py-3 rounded-lg border text-sm cursor-pointer ${
                           budget === opt.id
-                            ? 'bg-[#0D7377] text-white border-[#0D7377] font-semibold'
-                            : 'bg-[#F8FAFB] text-slate-800 border-slate-200 hover:border-[#0D7377]'
+                            ? 'bg-[#0F766E] text-white border-[#2DD4BF]/60 font-semibold'
+                            : 'bg-[#141E2E] text-slate-200 border-slate-700/70 hover:border-sky-400/60'
                         }`}
                       >
                         <span className="tabular-nums">{opt.label}</span>
@@ -284,11 +284,11 @@ export default function SmartPlannerSection({
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-slate-100 flex justify-end">
+              <div className="pt-4 border-t border-slate-700/70 flex justify-end">
                 <button
                   type="button"
                   onClick={() => setStep(2)}
-                  className="btn-float inline-flex items-center gap-2 px-5 py-3 text-sm sm:text-base font-semibold text-white bg-[#0D7377] hover:bg-[#0A5A5E] rounded-lg cursor-pointer"
+                  className="btn-float inline-flex items-center gap-2 px-5 py-3 text-sm sm:text-base font-semibold text-white bg-[#0F766E] hover:bg-[#115E59] border border-[#2DD4BF]/35 rounded-lg cursor-pointer"
                 >
                   下一步：選擇核心體驗包
                   <ArrowRight className="w-4 h-4" />
@@ -301,10 +301,10 @@ export default function SmartPlannerSection({
           {step === 2 && (
             <div className="space-y-8">
               <div>
-                <h3 className={`font-bold text-[#0F2936] ${seniorMode ? 'text-2xl' : 'text-xl'}`}>
+                <h3 className={`font-bold text-white ${seniorMode ? 'text-2xl' : 'text-xl'}`}>
                   Step 2：選擇想要優先體驗的生活包
                 </h3>
-                <p className="text-sm text-slate-600 mt-1">
+                <p className="text-sm text-slate-300 mt-1">
                   切換不同體驗包，下一步即可檢視實際設備清單、居家空間配置與情境腳本。
                 </p>
               </div>
@@ -321,25 +321,25 @@ export default function SmartPlannerSection({
                       onClick={() => handleSelectPackage(key)}
                       className={`btn-float text-left p-5 rounded-xl border flex flex-col justify-between cursor-pointer ${
                         active
-                          ? 'bg-[#0F2936] text-white border-[#0F2936]'
-                          : 'bg-[#F8FAFB] text-slate-900 border-slate-200 hover:border-[#0D7377]'
+                          ? 'bg-[#0F766E] text-white border-[#2DD4BF]/60'
+                          : 'bg-[#141E2E] text-slate-200 border-slate-700/70 hover:border-sky-400/60'
                       }`}
                     >
                       <div>
-                        <p className={`text-xs font-medium ${active ? 'text-[#5EEAD4]' : 'text-[#0D7377]'}`}>
+                        <p className={`text-xs font-medium ${active ? 'text-teal-100' : 'text-[#5EEAD4]'}`}>
                           {pkg.subtitle}
                         </p>
-                        <h4 className="mt-1.5 text-lg font-bold">{pkg.title}</h4>
-                        <p className={`mt-2 text-sm leading-relaxed ${active ? 'text-slate-200' : 'text-slate-600'}`}>
+                        <h4 className="mt-1.5 text-lg font-bold text-white">{pkg.title}</h4>
+                        <p className={`mt-2 text-sm leading-relaxed ${active ? 'text-teal-50' : 'text-slate-300'}`}>
                           {pkg.baseSummary}
                         </p>
                       </div>
 
-                      <div className={`mt-5 pt-4 border-t ${active ? 'border-slate-700' : 'border-slate-200'}`}>
-                        <p className={`text-xs ${active ? 'text-slate-300' : 'text-slate-500'}`}>
+                      <div className={`mt-5 pt-4 border-t ${active ? 'border-teal-500/40' : 'border-slate-700/70'}`}>
+                        <p className={`text-xs ${active ? 'text-teal-100/90' : 'text-slate-400'}`}>
                           {pkg.targetAudience}
                         </p>
-                        <p className="mt-1 text-base font-bold tabular-nums">
+                        <p className="mt-1 text-base font-bold text-white tabular-nums">
                           標準配置約 NT$ {estTotal.toLocaleString('zh-TW')}
                         </p>
                       </div>
@@ -348,11 +348,11 @@ export default function SmartPlannerSection({
                 })}
               </div>
 
-              <div className="pt-4 border-t border-slate-100 flex items-center justify-between gap-4">
+              <div className="pt-4 border-t border-slate-700/70 flex items-center justify-between gap-4">
                 <button
                   type="button"
                   onClick={() => setStep(1)}
-                  className="btn-float inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg cursor-pointer"
+                  className="btn-float inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium text-slate-200 bg-[#141E2E] border border-slate-700 hover:border-slate-500 rounded-lg cursor-pointer"
                 >
                   <ArrowLeft className="w-4 h-4" />
                   上一步
@@ -360,7 +360,7 @@ export default function SmartPlannerSection({
                 <button
                   type="button"
                   onClick={() => setStep(3)}
-                  className="btn-float inline-flex items-center gap-2 px-5 py-3 text-sm sm:text-base font-semibold text-white bg-[#0D7377] hover:bg-[#0A5A5E] rounded-lg cursor-pointer"
+                  className="btn-float inline-flex items-center gap-2 px-5 py-3 text-sm sm:text-base font-semibold text-white bg-[#0F766E] hover:bg-[#115E59] border border-[#2DD4BF]/35 rounded-lg cursor-pointer"
                 >
                   下一步：預覽設備清單與情境腳本
                   <ArrowRight className="w-4 h-4" />
@@ -374,14 +374,14 @@ export default function SmartPlannerSection({
             <div className="space-y-8">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                  <h3 className={`font-bold text-[#0F2936] ${seniorMode ? 'text-2xl' : 'text-xl'}`}>
+                  <h3 className={`font-bold text-white ${seniorMode ? 'text-2xl' : 'text-xl'}`}>
                     Step 3：{currentPkg.title} — 設備清單與自動化情境預覽
                   </h3>
-                  <p className="text-sm text-slate-600 mt-1">
+                  <p className="text-sm text-slate-300 mt-1">
                     可自由增減各設備台數，並點擊右側腳本模擬不同時段的居家連動狀態。
                   </p>
                 </div>
-                <div className="text-sm font-semibold text-[#0D7377] tabular-nums whitespace-nowrap shrink-0">
+                <div className="text-sm font-semibold text-[#5EEAD4] tabular-nums whitespace-nowrap shrink-0">
                   已選 {totalDeviceCount} 台裝置 · 硬體小計 NT$ {hardwareSubtotal.toLocaleString('zh-TW')}
                 </div>
               </div>
@@ -397,19 +397,19 @@ export default function SmartPlannerSection({
                         key={device.id}
                         className={`p-4 rounded-lg border transition-colors ${
                           isHighlighted
-                            ? 'bg-[#F0F9F9] border-[#0D7377]/50'
-                            : 'bg-[#F8FAFB] border-slate-200'
+                            ? 'bg-[#132E35] border-[#2DD4BF]/60'
+                            : 'bg-[#141E2E] border-slate-700/70'
                         }`}
                       >
                         <div className="flex items-start justify-between gap-4">
                           <div className="min-w-0">
-                            <div className="flex items-center gap-2 text-xs text-slate-500">
+                            <div className="flex items-center gap-2 text-xs text-slate-400">
                               <span>{device.room}</span>
                               <span aria-hidden="true">·</span>
                               <span className="tabular-nums">單價 NT$ {device.unitPrice.toLocaleString('zh-TW')}</span>
                             </div>
-                            <h4 className="mt-0.5 text-base font-bold text-[#0F2936]">{device.name}</h4>
-                            <p className="mt-1 text-xs sm:text-sm text-slate-600 leading-relaxed">{device.role}</p>
+                            <h4 className="mt-0.5 text-base font-bold text-white">{device.name}</h4>
+                            <p className="mt-1 text-xs sm:text-sm text-slate-300 leading-relaxed">{device.role}</p>
                           </div>
 
                           <div className="flex items-center gap-2 shrink-0">
@@ -418,11 +418,11 @@ export default function SmartPlannerSection({
                               aria-label={`減少 ${device.name} 數量`}
                               onClick={() => adjustQty(device.id, -1, device.maxQty)}
                               disabled={qty <= 0}
-                              className="btn-float w-9 h-9 inline-flex items-center justify-center rounded-md border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-40 cursor-pointer"
+                              className="btn-float w-9 h-9 inline-flex items-center justify-center rounded-md border border-slate-600 bg-[#0F172A] text-slate-200 hover:border-[#2DD4BF] disabled:opacity-40 cursor-pointer"
                             >
                               <Minus className="w-4 h-4" />
                             </button>
-                            <span className="w-7 text-center font-semibold font-mono-num text-base">
+                            <span className="w-7 text-center font-semibold font-mono-num text-base text-white">
                               {qty}
                             </span>
                             <button
@@ -430,7 +430,7 @@ export default function SmartPlannerSection({
                               aria-label={`增加 ${device.name} 數量`}
                               onClick={() => adjustQty(device.id, 1, device.maxQty)}
                               disabled={qty >= device.maxQty}
-                              className="btn-float w-9 h-9 inline-flex items-center justify-center rounded-md border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-40 cursor-pointer"
+                              className="btn-float w-9 h-9 inline-flex items-center justify-center rounded-md border border-slate-600 bg-[#0F172A] text-slate-200 hover:border-[#2DD4BF] disabled:opacity-40 cursor-pointer"
                             >
                               <Plus className="w-4 h-4" />
                             </button>
@@ -443,9 +443,9 @@ export default function SmartPlannerSection({
 
                 {/* Right: Spatial AR/Floorplan + Scenario Script + Large-Font Voice Card */}
                 <div className="lg:col-span-6 space-y-5">
-                  <div className="p-5 rounded-xl bg-[#F8FAFB] border border-slate-200">
+                  <div className="p-5 rounded-xl bg-[#141E2E] border border-slate-700/70">
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                      <span className="text-sm font-bold text-[#0F2936]">智慧情境腳本與擺設示意</span>
+                      <span className="text-sm font-bold text-white">智慧情境腳本與擺設示意</span>
                       <div className="flex flex-wrap gap-1">
                         {currentPkg.scripts.map((sc) => (
                           <button
@@ -454,8 +454,8 @@ export default function SmartPlannerSection({
                             onClick={() => setActiveScriptId(sc.id)}
                             className={`btn-float px-2.5 py-1 text-xs font-medium rounded-md whitespace-nowrap shrink-0 cursor-pointer ${
                               currentScript.id === sc.id
-                                ? 'bg-[#0F2936] text-white'
-                                : 'bg-white border border-slate-200 text-slate-700 hover:border-[#0D7377]'
+                                ? 'bg-[#0F766E] text-white'
+                                : 'bg-[#0F172A] border border-slate-700 text-slate-300 hover:border-[#2DD4BF]'
                             }`}
                           >
                             {sc.name}
@@ -464,17 +464,17 @@ export default function SmartPlannerSection({
                       </div>
                     </div>
 
-                    {/* Interactive Spatial SVG */}
-                    <div className="rounded-lg bg-white border border-slate-200 p-3">
+                    {/* Interactive Dark Spatial SVG */}
+                    <div className="rounded-lg bg-[#0E1624] border border-slate-700/80 p-3">
                       <svg viewBox="0 0 380 180" className="w-full h-auto" role="img" aria-label="智慧家電空間配置模擬">
-                        <rect x="10" y="10" width="360" height="160" rx="6" fill="#F8FAFB" stroke="#CBD5E1" strokeWidth="1.5" />
-                        <line x1="150" y1="10" x2="150" y2="105" stroke="#CBD5E1" strokeWidth="1.2" />
-                        <line x1="10" y1="105" x2="110" y2="105" stroke="#CBD5E1" strokeWidth="1.2" />
-                        <line x1="250" y1="105" x2="370" y2="105" stroke="#CBD5E1" strokeWidth="1.2" />
-                        <text x="20" y="27" fontSize="10" fill="#64748B">臥室／起居區</text>
-                        <text x="162" y="27" fontSize="10" fill="#64748B">客廳連動主區</text>
-                        <text x="20" y="122" fontSize="10" fill="#64748B">玄關</text>
-                        <text x="262" y="122" fontSize="10" fill="#64748B">衛浴／書房</text>
+                        <rect x="10" y="10" width="360" height="160" rx="6" fill="#131D2D" stroke="#334155" strokeWidth="1.5" />
+                        <line x1="150" y1="10" x2="150" y2="105" stroke="#334155" strokeWidth="1.2" />
+                        <line x1="10" y1="105" x2="110" y2="105" stroke="#334155" strokeWidth="1.2" />
+                        <line x1="250" y1="105" x2="370" y2="105" stroke="#334155" strokeWidth="1.2" />
+                        <text x="20" y="27" fontSize="10" fill="#94A3B8">臥室／起居區</text>
+                        <text x="162" y="27" fontSize="10" fill="#94A3B8">客廳連動主區</text>
+                        <text x="20" y="122" fontSize="10" fill="#94A3B8">玄關</text>
+                        <text x="262" y="122" fontSize="10" fill="#94A3B8">衛浴／書房</text>
 
                         {currentPkg.devices.map((device) => {
                           const qty = quantities[device.id] ?? 0;
@@ -488,7 +488,7 @@ export default function SmartPlannerSection({
                                 cx={x}
                                 cy={y}
                                 r={active ? 8 : 5.5}
-                                fill={active ? '#0D7377' : '#94A3B8'}
+                                fill={active ? '#2DD4BF' : '#64748B'}
                               />
                               {active && (
                                 <circle
@@ -496,8 +496,8 @@ export default function SmartPlannerSection({
                                   cy={y}
                                   r={13}
                                   fill="none"
-                                  stroke="#0D7377"
-                                  strokeOpacity="0.35"
+                                  stroke="#2DD4BF"
+                                  strokeOpacity="0.4"
                                   strokeWidth="1.5"
                                 />
                               )}
@@ -507,8 +507,8 @@ export default function SmartPlannerSection({
                                 width="84"
                                 height="20"
                                 rx="4"
-                                fill="#FFFFFF"
-                                stroke={active ? '#0D7377' : '#CBD5E1'}
+                                fill="#1E293B"
+                                stroke={active ? '#2DD4BF' : '#475569'}
                                 strokeWidth="1"
                               />
                               <text
@@ -516,7 +516,7 @@ export default function SmartPlannerSection({
                                 y={y + 25}
                                 textAnchor="middle"
                                 fontSize="8"
-                                fill="#0F2936"
+                                fill="#F8FAFC"
                                 fontWeight={active ? '700' : '500'}
                               >
                                 {device.room} ({qty})
@@ -529,39 +529,39 @@ export default function SmartPlannerSection({
 
                     {/* Script Breakdown */}
                     <div className="mt-4 space-y-2">
-                      <p className="text-xs font-semibold text-[#0D7377]">觸發條件：{currentScript.trigger}</p>
-                      <ul className="space-y-1 text-sm text-slate-700 list-disc pl-5">
+                      <p className="text-xs font-semibold text-[#5EEAD4]">觸發條件：{currentScript.trigger}</p>
+                      <ul className="space-y-1 text-sm text-slate-300 list-disc pl-5">
                         {currentScript.actions.map((act) => (
                           <li key={act}>{act}</li>
                         ))}
                       </ul>
-                      <div className="pt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+                      <div className="pt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300">
                         <span>語音示範：{currentScript.voiceExample}</span>
                         <button
                           type="button"
                           onClick={() => speakTraditionalChinese(currentScript.voiceExample)}
-                          className="btn-float inline-flex items-center gap-1 px-2.5 py-1 bg-white border border-slate-200 rounded-md hover:bg-slate-50 text-[#0F2936] font-medium cursor-pointer"
+                          className="btn-float inline-flex items-center gap-1 px-2.5 py-1 bg-[#0F172A] border border-slate-700 rounded-md hover:border-[#2DD4BF] text-white font-medium cursor-pointer"
                         >
-                          <Volume2 className="w-3.5 h-3.5 text-[#0D7377]" />
+                          <Volume2 className="w-3.5 h-3.5 text-[#5EEAD4]" />
                           播放語音
                         </button>
                       </div>
                     </div>
                   </div>
 
-                  {/* Large-Font Custom Voice Command Card Preview (Deliverable from Step 5) */}
-                  <div className="p-5 rounded-xl bg-[#FFFDF7] border border-amber-200">
+                  {/* Large-Font Custom Voice Command Card Preview */}
+                  <div className="p-5 rounded-xl bg-[#232018] border border-amber-700/50">
                     <div className="flex items-center justify-between gap-2 mb-3">
-                      <h4 className="text-sm font-bold text-[#0F2936]">
+                      <h4 className="text-sm font-bold text-amber-200">
                         交付附贈：大型字體客製化語音指令卡預覽
                       </h4>
-                      <span className="text-xs text-slate-500">完工交屋張貼於客廳或床邊</span>
+                      <span className="text-xs text-amber-300/80">完工交屋張貼於客廳或床邊</span>
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                       {currentPkg.voiceCardCommands.map((cmd) => (
-                        <div key={cmd.phrase} className="p-3 rounded-lg bg-white border border-amber-200/80">
-                          <p className="text-base font-bold text-[#0F2936]">{cmd.phrase}</p>
-                          <p className="text-xs text-slate-600 mt-0.5">{cmd.effect}</p>
+                        <div key={cmd.phrase} className="p-3 rounded-lg bg-[#171510] border border-amber-800/60">
+                          <p className="text-base font-bold text-white">{cmd.phrase}</p>
+                          <p className="text-xs text-slate-300 mt-0.5">{cmd.effect}</p>
                         </div>
                       ))}
                     </div>
@@ -569,11 +569,11 @@ export default function SmartPlannerSection({
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-slate-100 flex items-center justify-between gap-4">
+              <div className="pt-4 border-t border-slate-700/70 flex items-center justify-between gap-4">
                 <button
                   type="button"
                   onClick={() => setStep(2)}
-                  className="btn-float inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg cursor-pointer"
+                  className="btn-float inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium text-slate-200 bg-[#141E2E] border border-slate-700 hover:border-slate-500 rounded-lg cursor-pointer"
                 >
                   <ArrowLeft className="w-4 h-4" />
                   更換體驗包
@@ -581,7 +581,7 @@ export default function SmartPlannerSection({
                 <button
                   type="button"
                   onClick={() => setStep(4)}
-                  className="btn-float inline-flex items-center gap-2 px-5 py-3 text-sm sm:text-base font-semibold text-white bg-[#0D7377] hover:bg-[#0A5A5E] rounded-lg cursor-pointer"
+                  className="btn-float inline-flex items-center gap-2 px-5 py-3 text-sm sm:text-base font-semibold text-white bg-[#0F766E] hover:bg-[#115E59] border border-[#2DD4BF]/35 rounded-lg cursor-pointer"
                 >
                   下一步：生成整合報價單
                   <ArrowRight className="w-4 h-4" />
@@ -595,10 +595,10 @@ export default function SmartPlannerSection({
             <div className="space-y-8">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                  <h3 className={`font-bold text-[#0F2936] ${seniorMode ? 'text-2xl' : 'text-xl'}`}>
+                  <h3 className={`font-bold text-white ${seniorMode ? 'text-2xl' : 'text-xl'}`}>
                     Step 4：整合報價單試算（硬體 + 全屋連網設定 + Home++ 訂閱）
                   </h3>
-                  <p className="text-sm text-slate-600 mt-1">
+                  <p className="text-sm text-slate-300 mt-1">
                     清楚透明呈現每一項硬體與加值服務費，無隱藏費用。
                   </p>
                 </div>
@@ -606,9 +606,9 @@ export default function SmartPlannerSection({
                 <button
                   type="button"
                   onClick={handleCopyQuote}
-                  className="btn-float inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-[#0F2936] bg-slate-100 hover:bg-slate-200 rounded-lg whitespace-nowrap shrink-0 cursor-pointer"
+                  className="btn-float inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-[#141E2E] border border-slate-700 hover:border-[#2DD4BF] rounded-lg whitespace-nowrap shrink-0 cursor-pointer"
                 >
-                  {copied ? <Check className="w-4 h-4 text-[#0D7377]" /> : <Copy className="w-4 h-4" />}
+                  {copied ? <Check className="w-4 h-4 text-[#5EEAD4]" /> : <Copy className="w-4 h-4" />}
                   {copied ? '已複製報價明細' : '複製報價明細'}
                 </button>
               </div>
@@ -616,57 +616,57 @@ export default function SmartPlannerSection({
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
                 {/* Itemized Quote Table */}
                 <div className="lg:col-span-7 space-y-5">
-                  <div className="overflow-hidden rounded-xl border border-slate-200">
+                  <div className="overflow-hidden rounded-xl border border-slate-700">
                     <table className="w-full text-left border-collapse text-sm">
-                      <thead className="bg-[#F8FAFB] border-b border-slate-200 text-slate-600">
+                      <thead className="bg-[#141E2E] border-b border-slate-700 text-slate-300">
                         <tr>
                           <th className="py-3 px-4 font-semibold">項目明細</th>
                           <th className="py-3 px-4 font-semibold text-right">數量 / 說明</th>
                           <th className="py-3 px-4 font-semibold text-right">小計（NT$）</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-100">
+                      <tbody className="divide-y divide-slate-700/70">
                         {currentPkg.devices
                           .filter((d) => (quantities[d.id] ?? 0) > 0)
                           .map((d) => {
                             const qty = quantities[d.id] ?? 0;
                             return (
-                              <tr key={d.id}>
-                                <td className="py-3 px-4 font-medium text-slate-900">{d.name}</td>
-                                <td className="py-3 px-4 text-right text-slate-600 tabular-nums">{qty} 台</td>
-                                <td className="py-3 px-4 text-right font-semibold text-slate-900 tabular-nums">
+                              <tr key={d.id} className="bg-[#182233]">
+                                <td className="py-3 px-4 font-medium text-white">{d.name}</td>
+                                <td className="py-3 px-4 text-right text-slate-300 tabular-nums">{qty} 台</td>
+                                <td className="py-3 px-4 text-right font-semibold text-white tabular-nums">
                                   {(d.unitPrice * qty).toLocaleString('zh-TW')}
                                 </td>
                               </tr>
                             );
                           })}
-                        <tr className="bg-[#F8FAFB]">
-                          <td className="py-3 px-4 font-semibold text-[#0F2936]">
+                        <tr className="bg-[#141E2E]">
+                          <td className="py-3 px-4 font-semibold text-sky-200">
                             階段一：到府場勘與全屋評估
                           </td>
-                          <td className="py-3 px-4 text-right text-xs text-slate-600">
+                          <td className="py-3 px-4 text-right text-xs text-slate-300">
                             {!includeHomeSurvey
                               ? '暫不需到府'
                               : qualifiesSurveyOffset
                               ? '滿 $2,500 全額折抵 -$800'
                               : '未滿 $2,500 收取 $800'}
                           </td>
-                          <td className="py-3 px-4 text-right font-semibold text-[#0F2936] tabular-nums">
+                          <td className="py-3 px-4 text-right font-semibold text-white tabular-nums">
                             {surveyFeeNet.toLocaleString('zh-TW')}
                           </td>
                         </tr>
-                        <tr className="bg-[#F8FAFB]">
-                          <td className="py-3 px-4 font-semibold text-[#0F2936]">
+                        <tr className="bg-[#141E2E]">
+                          <td className="py-3 px-4 font-semibold text-sky-200">
                             階段二：智慧全屋連網設定包
                           </td>
-                          <td className="py-3 px-4 text-right text-xs text-slate-600 tabular-nums">
+                          <td className="py-3 px-4 text-right text-xs text-slate-300 tabular-nums">
                             {totalDeviceCount === 0
                               ? '0 台'
                               : totalDeviceCount <= 5
                               ? '基礎包（5 台內）'
                               : `含 ${totalDeviceCount} 台（上限 $3,600）`}
                           </td>
-                          <td className="py-3 px-4 text-right font-semibold text-[#0F2936] tabular-nums">
+                          <td className="py-3 px-4 text-right font-semibold text-white tabular-nums">
                             {setupFee.toLocaleString('zh-TW')}
                           </td>
                         </tr>
@@ -674,21 +674,21 @@ export default function SmartPlannerSection({
                     </table>
                   </div>
 
-                  <label className="flex items-center gap-2.5 text-sm text-slate-700 cursor-pointer">
+                  <label className="flex items-center gap-2.5 text-sm text-slate-300 cursor-pointer">
                     <input
                       type="checkbox"
                       checked={includeHomeSurvey}
                       onChange={(e) => setIncludeHomeSurvey(e.target.checked)}
-                      className="w-4 h-4 accent-[#0D7377]"
+                      className="w-4 h-4 accent-[#2DD4BF]"
                     />
                     包含階段一「專人到府 Wi-Fi 與動線場勘評估」（$800，滿 $2,500 可全額折抵）
                   </label>
                 </div>
 
                 {/* Right: Home++ Selector & Grand Total */}
-                <div className="lg:col-span-5 rounded-xl bg-[#F8FAFB] border border-slate-200 p-6 flex flex-col justify-between space-y-6">
+                <div className="lg:col-span-5 rounded-xl bg-[#141E2E] border border-slate-700/80 p-6 flex flex-col justify-between space-y-6">
                   <div>
-                    <p className="text-sm font-bold text-[#0F2936] mb-3">
+                    <p className="text-sm font-bold text-white mb-3">
                       階段三：搭配「揪感心 Home++」維護訂閱
                     </p>
                     <div className="space-y-2">
@@ -706,12 +706,12 @@ export default function SmartPlannerSection({
                           onClick={() => setSubChoice(opt.id)}
                           className={`btn-float w-full text-left p-3 rounded-lg border cursor-pointer ${
                             subChoice === opt.id
-                              ? 'bg-[#0F2936] text-white border-[#0F2936]'
-                              : 'bg-white text-slate-900 border-slate-200 hover:border-[#0D7377]'
+                              ? 'bg-[#0F766E] text-white border-[#2DD4BF]/60'
+                              : 'bg-[#1B2638] text-slate-200 border-slate-700 hover:border-sky-400/60'
                           }`}
                         >
                           <p className="text-sm font-semibold tabular-nums">{opt.label}</p>
-                          <p className={`text-xs mt-0.5 ${subChoice === opt.id ? 'text-slate-300' : 'text-slate-500'}`}>
+                          <p className={`text-xs mt-0.5 ${subChoice === opt.id ? 'text-teal-100' : 'text-slate-400'}`}>
                             {opt.desc}
                           </p>
                         </button>
@@ -719,16 +719,16 @@ export default function SmartPlannerSection({
                     </div>
                   </div>
 
-                  <div className="pt-4 border-t border-slate-200 space-y-2">
-                    <div className="flex justify-between text-sm text-slate-600">
+                  <div className="pt-4 border-t border-slate-700 space-y-2">
+                    <div className="flex justify-between text-sm text-slate-300">
                       <span>硬體與一次性設定總計</span>
-                      <span className="font-bold text-[#0F2936] text-lg tabular-nums">
+                      <span className="font-bold text-white text-lg tabular-nums">
                         NT$ {oneTimeTotal.toLocaleString('zh-TW')}
                       </span>
                     </div>
-                    <div className="flex justify-between text-sm text-slate-600">
+                    <div className="flex justify-between text-sm text-slate-300">
                       <span>Home++ 維護訂閱</span>
-                      <span className="font-semibold text-[#0D7377] tabular-nums">
+                      <span className="font-semibold text-[#5EEAD4] tabular-nums">
                         {subChoice === 'none'
                           ? 'NT$ 0'
                           : subChoice === 'premier_annual'
@@ -739,7 +739,7 @@ export default function SmartPlannerSection({
                     <button
                       type="button"
                       onClick={() => onSyncToPricing(totalDeviceCount, hardwareSubtotal, subChoice)}
-                      className="btn-float w-full mt-3 px-4 py-3 text-sm font-semibold text-white bg-[#0D7377] hover:bg-[#0A5A5E] rounded-lg cursor-pointer"
+                      className="btn-float w-full mt-3 px-4 py-3 text-sm font-semibold text-white bg-[#0F766E] hover:bg-[#115E59] border border-[#2DD4BF]/35 rounded-lg cursor-pointer"
                     >
                       帶入下方試算器檢視點數折抵與完整權益
                     </button>
@@ -747,11 +747,11 @@ export default function SmartPlannerSection({
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-slate-100 flex justify-start">
+              <div className="pt-4 border-t border-slate-700/70 flex justify-start">
                 <button
                   type="button"
                   onClick={() => setStep(3)}
-                  className="btn-float inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg cursor-pointer"
+                  className="btn-float inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium text-slate-200 bg-[#141E2E] border border-slate-700 hover:border-slate-500 rounded-lg cursor-pointer"
                 >
                   <ArrowLeft className="w-4 h-4" />
                   調整設備與情境

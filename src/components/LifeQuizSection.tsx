@@ -113,15 +113,15 @@ export default function LifeQuizSection({
   const subTextSize = seniorMode ? 'text-base' : 'text-xs sm:text-sm';
 
   return (
-    <section id="quiz" className="py-16 lg:py-20 bg-[#FBF7EE] border-b border-amber-200/70">
+    <section id="quiz" className="py-16 lg:py-20 bg-[#1C1A17] text-slate-100 border-b border-amber-900/50">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        {/* Header & Mode Switch */}
+        {/* Header & Font Size Slider */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div>
-            <p className="text-sm font-semibold text-[#0D7377] mb-2">
+            <p className="text-sm font-semibold text-amber-300 mb-2">
               步驟 01 · 3 分鐘居家生活情境測驗
             </p>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0F2936] text-balance">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white text-balance">
               先了解生活習慣，再為您配對最適合的智慧家庭方案
             </h2>
           </div>
@@ -133,10 +133,10 @@ export default function LifeQuizSection({
 
         {/* Quiz Form or Result View */}
         {!submitted ? (
-          <div className="rounded-xl border border-amber-200/80 bg-white p-6 sm:p-8 space-y-8 shadow-xs">
+          <div className="rounded-xl border border-[#3A342B] bg-[#25221D] p-6 sm:p-8 space-y-8">
             {seniorMode && (
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-lg bg-[#FFFBEB] border border-[#FDE68A]">
-                <p className="text-base font-medium text-[#78350F]">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-lg bg-[#2C2416] border border-amber-700/60">
+                <p className="text-base font-medium text-amber-100">
                   已啟用高齡友善大字與舒適行距（{fontSize}px）：文字放大清晰，也可點擊右側按鈕語音念出題目。
                 </p>
                 <button
@@ -146,9 +146,9 @@ export default function LifeQuizSection({
                       '歡迎使用 SmartHeart 三分鐘居家問診，請依照家裡的房間大小、居住成員、操作習慣與最在意的需求點選選項。'
                     )
                   }
-                  className="btn-float inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-[#78350F] bg-white border border-[#F59E0B]/50 rounded-lg hover:bg-amber-50 whitespace-nowrap shrink-0 cursor-pointer"
+                  className="btn-float inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-amber-100 bg-[#1C1A17] border border-amber-600/60 rounded-lg hover:border-amber-400 whitespace-nowrap shrink-0 cursor-pointer"
                 >
-                  <Volume2 className="w-4 h-4" />
+                  <Volume2 className="w-4 h-4 text-amber-300" />
                   語音朗讀導引
                 </button>
               </div>
@@ -156,7 +156,7 @@ export default function LifeQuizSection({
 
             {/* Q1: Home Type */}
             <div>
-              <h3 className={`font-bold text-[#0F2936] mb-3 ${seniorMode ? 'text-xl' : 'text-base sm:text-lg'}`}>
+              <h3 className={`font-bold text-white mb-3 ${seniorMode ? 'text-xl' : 'text-base sm:text-lg'}`}>
                 1. 請問目前的居住房型與空間大約是？
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -169,12 +169,12 @@ export default function LifeQuizSection({
                       onClick={() => setQuiz((prev) => ({ ...prev, homeType: opt.id }))}
                       className={`btn-float text-left p-4 rounded-lg border cursor-pointer ${
                         active
-                          ? 'bg-[#0F2936] text-white border-[#0F2936]'
-                          : 'bg-[#F8FAFB] text-slate-900 border-slate-200 hover:border-[#0D7377]'
+                          ? 'bg-[#0F766E] text-white border-[#2DD4BF]/60'
+                          : 'bg-[#1C1A17] text-slate-200 border-[#3A342B] hover:border-amber-400/60'
                       }`}
                     >
                       <p className={`font-semibold ${cardTextSize}`}>{opt.label}</p>
-                      <p className={`mt-1 ${subTextSize} ${active ? 'text-slate-300' : 'text-slate-500'}`}>
+                      <p className={`mt-1 ${subTextSize} ${active ? 'text-teal-100' : 'text-slate-400'}`}>
                         {opt.desc}
                       </p>
                     </button>
@@ -185,7 +185,7 @@ export default function LifeQuizSection({
 
             {/* Q2: Household */}
             <div>
-              <h3 className={`font-bold text-[#0F2936] mb-3 ${seniorMode ? 'text-xl' : 'text-base sm:text-lg'}`}>
+              <h3 className={`font-bold text-white mb-3 ${seniorMode ? 'text-xl' : 'text-base sm:text-lg'}`}>
                 2. 家中主要的成員結構為何？
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -198,12 +198,12 @@ export default function LifeQuizSection({
                       onClick={() => setQuiz((prev) => ({ ...prev, household: opt.id }))}
                       className={`btn-float text-left p-4 rounded-lg border cursor-pointer ${
                         active
-                          ? 'bg-[#0F2936] text-white border-[#0F2936]'
-                          : 'bg-[#F8FAFB] text-slate-900 border-slate-200 hover:border-[#0D7377]'
+                          ? 'bg-[#0F766E] text-white border-[#2DD4BF]/60'
+                          : 'bg-[#1C1A17] text-slate-200 border-[#3A342B] hover:border-amber-400/60'
                       }`}
                     >
                       <p className={`font-semibold ${cardTextSize}`}>{opt.label}</p>
-                      <p className={`mt-1 ${subTextSize} ${active ? 'text-slate-300' : 'text-slate-500'}`}>
+                      <p className={`mt-1 ${subTextSize} ${active ? 'text-teal-100' : 'text-slate-400'}`}>
                         {opt.desc}
                       </p>
                     </button>
@@ -215,7 +215,7 @@ export default function LifeQuizSection({
             {/* Q3 & Q4: Tech Comfort & Budget */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
               <div>
-                <h3 className={`font-bold text-[#0F2936] mb-3 ${seniorMode ? 'text-xl' : 'text-base sm:text-lg'}`}>
+                <h3 className={`font-bold text-white mb-3 ${seniorMode ? 'text-xl' : 'text-base sm:text-lg'}`}>
                   3. 平常使用智慧手機或科技產品的熟悉度？
                 </h3>
                 <div className="space-y-2.5">
@@ -228,12 +228,12 @@ export default function LifeQuizSection({
                         onClick={() => setQuiz((prev) => ({ ...prev, techComfort: opt.id }))}
                         className={`btn-float w-full text-left p-4 rounded-lg border cursor-pointer ${
                           active
-                            ? 'bg-[#0F2936] text-white border-[#0F2936]'
-                            : 'bg-[#F8FAFB] text-slate-900 border-slate-200 hover:border-[#0D7377]'
+                            ? 'bg-[#0F766E] text-white border-[#2DD4BF]/60'
+                            : 'bg-[#1C1A17] text-slate-200 border-[#3A342B] hover:border-amber-400/60'
                         }`}
                       >
                         <p className={`font-semibold ${cardTextSize}`}>{opt.label}</p>
-                        <p className={`mt-0.5 ${subTextSize} ${active ? 'text-slate-300' : 'text-slate-500'}`}>
+                        <p className={`mt-0.5 ${subTextSize} ${active ? 'text-teal-100' : 'text-slate-400'}`}>
                           {opt.desc}
                         </p>
                       </button>
@@ -243,7 +243,7 @@ export default function LifeQuizSection({
               </div>
 
               <div>
-                <h3 className={`font-bold text-[#0F2936] mb-3 ${seniorMode ? 'text-xl' : 'text-base sm:text-lg'}`}>
+                <h3 className={`font-bold text-white mb-3 ${seniorMode ? 'text-xl' : 'text-base sm:text-lg'}`}>
                   4. 初步規劃預算區間？
                 </h3>
                 <div className="space-y-2.5">
@@ -256,12 +256,12 @@ export default function LifeQuizSection({
                         onClick={() => setQuiz((prev) => ({ ...prev, budget: opt.id }))}
                         className={`btn-float w-full text-left p-4 rounded-lg border cursor-pointer ${
                           active
-                            ? 'bg-[#0F2936] text-white border-[#0F2936]'
-                            : 'bg-[#F8FAFB] text-slate-900 border-slate-200 hover:border-[#0D7377]'
+                            ? 'bg-[#0F766E] text-white border-[#2DD4BF]/60'
+                            : 'bg-[#1C1A17] text-slate-200 border-[#3A342B] hover:border-amber-400/60'
                         }`}
                       >
                         <p className={`font-semibold tabular-nums ${cardTextSize}`}>{opt.label}</p>
-                        <p className={`mt-0.5 ${subTextSize} ${active ? 'text-slate-300' : 'text-slate-500'}`}>
+                        <p className={`mt-0.5 ${subTextSize} ${active ? 'text-teal-100' : 'text-slate-400'}`}>
                           {opt.desc}
                         </p>
                       </button>
@@ -273,10 +273,10 @@ export default function LifeQuizSection({
 
             {/* Q5: Core Scenarios (Multi-select) */}
             <div>
-              <h3 className={`font-bold text-[#0F2936] mb-1 ${seniorMode ? 'text-xl' : 'text-base sm:text-lg'}`}>
+              <h3 className={`font-bold text-white mb-1 ${seniorMode ? 'text-xl' : 'text-base sm:text-lg'}`}>
                 5. 最想先解決的生活情境？（可複選）
               </h3>
-              <p className="text-sm text-slate-500 mb-3">系統會依據您的勾選產出專屬生活型態代碼與推薦體驗包</p>
+              <p className="text-sm text-slate-400 mb-3">系統會依據您的勾選產出專屬生活型態代碼與推薦體驗包</p>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                 {SCENARIO_CHOICES.map((sc) => {
                   const active = quiz.scenarios.includes(sc.key);
@@ -287,15 +287,15 @@ export default function LifeQuizSection({
                       onClick={() => toggleScenario(sc.key)}
                       className={`btn-float text-left p-4 rounded-lg border cursor-pointer ${
                         active
-                          ? 'bg-[#0D7377] text-white border-[#0D7377]'
-                          : 'bg-[#F8FAFB] text-slate-900 border-slate-200 hover:border-[#0D7377]'
+                          ? 'bg-[#B45309] text-white border-amber-400/60'
+                          : 'bg-[#1C1A17] text-slate-200 border-[#3A342B] hover:border-amber-400/60'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2">
                         <p className={`font-semibold ${cardTextSize}`}>{sc.title}</p>
                         {active && <CheckCircle2 className="w-5 h-5 shrink-0" />}
                       </div>
-                      <p className={`mt-1 ${subTextSize} ${active ? 'text-teal-50' : 'text-slate-500'}`}>
+                      <p className={`mt-1 ${subTextSize} ${active ? 'text-amber-100' : 'text-slate-400'}`}>
                         {sc.hint}
                       </p>
                     </button>
@@ -304,14 +304,14 @@ export default function LifeQuizSection({
               </div>
             </div>
 
-            <div className="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
-              <p className="text-sm text-slate-600">
+            <div className="pt-4 border-t border-[#3A342B] flex flex-wrap items-center justify-between gap-4">
+              <p className="text-sm text-slate-300">
                 線上問診完全免費，完成後可立即取得專屬代碼與政府補助引導說明。
               </p>
               <button
                 type="button"
                 onClick={handleSubmitQuiz}
-                className="btn-float inline-flex items-center gap-2 px-6 py-3.5 text-base font-semibold text-white bg-[#0D7377] hover:bg-[#0A5A5E] rounded-lg whitespace-nowrap shrink-0 cursor-pointer"
+                className="btn-float inline-flex items-center gap-2 px-6 py-3.5 text-base font-semibold text-white bg-[#0F766E] hover:bg-[#115E59] border border-[#2DD4BF]/35 rounded-lg whitespace-nowrap shrink-0 cursor-pointer"
               >
                 生成生活型態代碼與推薦方案
                 <ArrowRight className="w-4 h-4" />
@@ -322,31 +322,31 @@ export default function LifeQuizSection({
           /* Result & Reservation Panel */
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
             {/* Left: Lifestyle Code & Subsidy Guidance */}
-            <div className="lg:col-span-7 rounded-xl border border-amber-200/80 bg-white p-6 sm:p-8 flex flex-col justify-between">
+            <div className="lg:col-span-7 rounded-xl border border-[#3A342B] bg-[#25221D] p-6 sm:p-8 flex flex-col justify-between">
               <div>
-                <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-slate-200">
+                <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-[#3A342B]">
                   <div>
-                    <p className="text-xs font-semibold text-[#0D7377]">問診完成 · 您的專屬生活型態代碼</p>
+                    <p className="text-xs font-semibold text-amber-300">問診完成 · 您的專屬生活型態代碼</p>
                     <div className="mt-1 flex flex-wrap items-baseline gap-3">
-                      <span className="text-2xl sm:text-3xl font-bold font-mono-num text-[#0F2936]">
+                      <span className="text-2xl sm:text-3xl font-bold font-mono-num text-white">
                         {profile.code}
                       </span>
-                      <span className="text-lg font-semibold text-[#0D7377]">{profile.label}</span>
+                      <span className="text-lg font-semibold text-[#5EEAD4]">{profile.label}</span>
                     </div>
                   </div>
                   <div className="flex items-center gap-2">
                     <button
                       type="button"
                       onClick={handleReadSummary}
-                      className="btn-float inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium text-[#0F2936] bg-[#F8FAFB] border border-slate-200 hover:bg-slate-100 rounded-lg cursor-pointer whitespace-nowrap shrink-0"
+                      className="btn-float inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium text-white bg-[#1C1A17] border border-[#3A342B] hover:border-[#2DD4BF] rounded-lg cursor-pointer whitespace-nowrap shrink-0"
                     >
-                      <Volume2 className="w-4 h-4 text-[#0D7377]" />
+                      <Volume2 className="w-4 h-4 text-[#5EEAD4]" />
                       語音說明結果
                     </button>
                     <button
                       type="button"
                       onClick={() => setSubmitted(false)}
-                      className="btn-float inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium text-slate-600 bg-[#F8FAFB] border border-slate-200 hover:text-slate-900 rounded-lg cursor-pointer whitespace-nowrap shrink-0"
+                      className="btn-float inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium text-slate-300 bg-[#1C1A17] border border-[#3A342B] hover:text-white rounded-lg cursor-pointer whitespace-nowrap shrink-0"
                     >
                       <RotateCcw className="w-3.5 h-3.5" />
                       重新填寫
@@ -356,42 +356,42 @@ export default function LifeQuizSection({
 
                 <div className="mt-5 space-y-5">
                   <div>
-                    <p className="text-sm font-semibold text-[#0F2936]">顧問評估重點</p>
-                    <p className={`mt-1 text-slate-700 leading-relaxed ${seniorMode ? 'text-lg' : 'text-sm sm:text-base'}`}>
+                    <p className="text-sm font-semibold text-amber-200">顧問評估重點</p>
+                    <p className={`mt-1 text-slate-200 leading-relaxed ${seniorMode ? 'text-lg' : 'text-sm sm:text-base'}`}>
                       {profile.summary}
                     </p>
-                    <p className="mt-2 text-sm text-[#145374] font-medium">
+                    <p className="mt-2 text-sm text-[#5EEAD4] font-medium">
                       門市優先示範：{EXPERIENCE_PACKAGES[profile.recommendedPackage].title}（{profile.advisorFocus}）
                     </p>
                   </div>
 
                   {/* Government Subsidy & Long-Term Care Guidance */}
-                  <div className="p-4 sm:p-5 rounded-lg bg-white border border-slate-200">
-                    <p className="text-sm font-bold text-[#0F2936] mb-2">
+                  <div className="p-4 sm:p-5 rounded-lg bg-[#1C1A17] border border-[#3A342B]">
+                    <p className="text-sm font-bold text-white mb-2">
                       初步補助資格與長照資源引導（門市可協助試算說明）
                     </p>
-                    <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5">
+                    <ul className="space-y-2 text-sm text-slate-300 list-disc pl-5">
                       {profile.subsidyGuidance.map((item) => (
                         <li key={item} className="leading-relaxed">
                           {item}
                         </li>
                       ))}
                     </ul>
-                    <p className="mt-3 pt-3 border-t border-slate-100 text-xs text-slate-500 leading-relaxed">
+                    <p className="mt-3 pt-3 border-t border-[#3A342B] text-xs text-slate-400 leading-relaxed">
                       說明：相關政府節能補助、貨物稅減免及長照特約輔具資源均依主管機關規定及個別資格辦理，不視為直接提供的折扣或保證取得的收益。
                     </p>
                   </div>
                 </div>
               </div>
 
-              <div className="mt-6 pt-5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
-                <span className="text-sm text-slate-600">
+              <div className="mt-6 pt-5 border-t border-[#3A342B] flex flex-wrap items-center justify-between gap-3">
+                <span className="text-sm text-slate-300">
                   想直接模擬設備配置與報價明細？
                 </span>
                 <button
                   type="button"
                   onClick={() => onApplyToPlanner(quiz, profile.recommendedPackage)}
-                  className="btn-float inline-flex items-center gap-2 px-5 py-3 text-sm sm:text-base font-semibold text-white bg-[#0F2936] hover:bg-[#193E52] rounded-lg whitespace-nowrap shrink-0 cursor-pointer"
+                  className="btn-float inline-flex items-center gap-2 px-5 py-3 text-sm sm:text-base font-semibold text-white bg-[#0F766E] hover:bg-[#115E59] border border-[#2DD4BF]/35 rounded-lg whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   帶入 SmartPlanner 互動體驗區
                   <ArrowRight className="w-4 h-4" />
@@ -400,18 +400,18 @@ export default function LifeQuizSection({
             </div>
 
             {/* Right: Store Advisor Reservation Form & Instant Feedback */}
-            <div className="lg:col-span-5 rounded-xl border border-slate-200 bg-white p-6 sm:p-8 flex flex-col justify-between">
+            <div className="lg:col-span-5 rounded-xl border border-[#3A342B] bg-[#25221D] p-6 sm:p-8 flex flex-col justify-between">
               {!bookingResult ? (
                 <form onSubmit={handleBookingSubmit} className="space-y-4">
                   <div>
-                    <h3 className="text-lg font-bold text-[#0F2936]">預約門市 Smart Living Lab 體驗</h3>
-                    <p className="text-sm text-slate-600 mt-1">
+                    <h3 className="text-lg font-bold text-white">預約門市 Smart Living Lab 體驗</h3>
+                    <p className="text-sm text-slate-300 mt-1">
                       預約後立即產生專屬代碼，門市將為您預留體驗區與對應顧問。
                     </p>
                   </div>
 
                   <div>
-                    <label htmlFor="booking-name" className="block text-sm font-medium text-slate-700 mb-1">
+                    <label htmlFor="booking-name" className="block text-sm font-medium text-slate-200 mb-1">
                       聯絡稱呼
                     </label>
                     <input
@@ -420,12 +420,12 @@ export default function LifeQuizSection({
                       value={bookingName}
                       onChange={(e) => setBookingName(e.target.value)}
                       placeholder="例：王先生 / 陳小姐"
-                      className="w-full px-3.5 py-2.5 text-base bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-[#0D7377]"
+                      className="w-full px-3.5 py-2.5 text-base bg-[#171512] text-white placeholder:text-slate-500 border border-[#3A342B] rounded-lg focus:outline-none focus:border-[#2DD4BF]"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="booking-phone" className="block text-sm font-medium text-slate-700 mb-1">
+                    <label htmlFor="booking-phone" className="block text-sm font-medium text-slate-200 mb-1">
                       聯絡電話
                     </label>
                     <input
@@ -434,19 +434,19 @@ export default function LifeQuizSection({
                       value={bookingPhone}
                       onChange={(e) => setBookingPhone(e.target.value)}
                       placeholder="例：0912345678"
-                      className="w-full px-3.5 py-2.5 text-base bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-[#0D7377]"
+                      className="w-full px-3.5 py-2.5 text-base bg-[#171512] text-white placeholder:text-slate-500 border border-[#3A342B] rounded-lg focus:outline-none focus:border-[#2DD4BF]"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="booking-store" className="block text-sm font-medium text-slate-700 mb-1">
+                    <label htmlFor="booking-store" className="block text-sm font-medium text-slate-200 mb-1">
                       體驗門市
                     </label>
                     <select
                       id="booking-store"
                       value={bookingStore}
                       onChange={(e) => setBookingStore(e.target.value)}
-                      className="w-full px-3.5 py-2.5 text-base bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-[#0D7377]"
+                      className="w-full px-3.5 py-2.5 text-base bg-[#171512] text-white border border-[#3A342B] rounded-lg focus:outline-none focus:border-[#2DD4BF]"
                     >
                       {STORE_LOCATIONS.map((st) => (
                         <option key={st} value={st}>
@@ -457,14 +457,14 @@ export default function LifeQuizSection({
                   </div>
 
                   <div>
-                    <label htmlFor="booking-slot" className="block text-sm font-medium text-slate-700 mb-1">
+                    <label htmlFor="booking-slot" className="block text-sm font-medium text-slate-200 mb-1">
                       期望時段
                     </label>
                     <select
                       id="booking-slot"
                       value={bookingSlot}
                       onChange={(e) => setBookingSlot(e.target.value)}
-                      className="w-full px-3.5 py-2.5 text-base bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-[#0D7377]"
+                      className="w-full px-3.5 py-2.5 text-base bg-[#171512] text-white border border-[#3A342B] rounded-lg focus:outline-none focus:border-[#2DD4BF]"
                     >
                       <option value="平日上午 10:30 – 12:00">平日上午 10:30 – 12:00</option>
                       <option value="平日下午 14:00 – 16:00">平日下午 14:00 – 16:00</option>
@@ -478,22 +478,22 @@ export default function LifeQuizSection({
                       type="checkbox"
                       checked={familyProxy}
                       onChange={(e) => setFamilyProxy(e.target.checked)}
-                      className="mt-1 w-4 h-4 accent-[#0D7377]"
+                      className="mt-1 w-4 h-4 accent-[#2DD4BF]"
                     />
-                    <span className="text-sm text-slate-700">
+                    <span className="text-sm text-slate-300">
                       由家屬代為預約（門市顧問將同步準備大字體書面簡介與輔助申請說明）
                     </span>
                   </label>
 
                   {bookingError && (
-                    <p role="alert" className="text-sm font-medium text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
+                    <p role="alert" className="text-sm font-medium text-red-200 bg-red-950/70 border border-red-700/70 rounded-lg px-3 py-2">
                       {bookingError}
                     </p>
                   )}
 
                   <button
                     type="submit"
-                    className="btn-float w-full px-5 py-3 text-base font-semibold text-white bg-[#0D7377] hover:bg-[#0A5A5E] rounded-lg cursor-pointer"
+                    className="btn-float w-full px-5 py-3 text-base font-semibold text-white bg-[#0F766E] hover:bg-[#115E59] border border-[#2DD4BF]/35 rounded-lg cursor-pointer"
                   >
                     確認預約門市顧問並生成預約代碼
                   </button>
@@ -501,36 +501,36 @@ export default function LifeQuizSection({
               ) : (
                 <div className="flex flex-col justify-between h-full space-y-5">
                   <div>
-                    <div className="flex items-center gap-2 text-[#0D7377] font-semibold text-sm">
+                    <div className="flex items-center gap-2 text-[#5EEAD4] font-semibold text-sm">
                       <CheckCircle2 className="w-5 h-5" />
                       已完成門市體驗預約
                     </div>
-                    <h3 className="mt-2 text-xl font-bold text-[#0F2936]">
-                      您的預約代碼：<span className="font-mono-num text-[#0D7377]">{bookingResult.code}</span>
+                    <h3 className="mt-2 text-xl font-bold text-white">
+                      您的預約代碼：<span className="font-mono-num text-amber-300">{bookingResult.code}</span>
                     </h3>
-                    <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+                    <p className="mt-2 text-sm text-slate-300 leading-relaxed">
                       已將您的生活型態代碼（{profile.code}）與初步補助分析同步推播給門市顧問，現場免重複口頭說明。
                     </p>
 
-                    <dl className="mt-5 divide-y divide-slate-100 border-t border-b border-slate-200 text-sm">
+                    <dl className="mt-5 divide-y divide-[#3A342B] border-t border-b border-[#3A342B] text-sm">
                       <div className="py-2.5 flex justify-between gap-4">
-                        <dt className="text-slate-500">預約人</dt>
-                        <dd className="font-medium text-slate-900">
+                        <dt className="text-slate-400">預約人</dt>
+                        <dd className="font-medium text-white">
                           {bookingResult.name}
                           {bookingResult.familyProxy ? '（家屬代約）' : ''}
                         </dd>
                       </div>
                       <div className="py-2.5 flex justify-between gap-4">
-                        <dt className="text-slate-500">專屬門市顧問</dt>
-                        <dd className="font-medium text-slate-900">{bookingResult.advisor}</dd>
+                        <dt className="text-slate-400">專屬門市顧問</dt>
+                        <dd className="font-medium text-white">{bookingResult.advisor}</dd>
                       </div>
                       <div className="py-2.5 flex justify-between gap-4">
-                        <dt className="text-slate-500">體驗門市</dt>
-                        <dd className="font-medium text-slate-900 text-right">{bookingResult.store}</dd>
+                        <dt className="text-slate-400">體驗門市</dt>
+                        <dd className="font-medium text-white text-right">{bookingResult.store}</dd>
                       </div>
                       <div className="py-2.5 flex justify-between gap-4">
-                        <dt className="text-slate-500">預約時段</dt>
-                        <dd className="font-medium text-slate-900">{bookingResult.slot}</dd>
+                        <dt className="text-slate-400">預約時段</dt>
+                        <dd className="font-medium text-white">{bookingResult.slot}</dd>
                       </div>
                     </dl>
                   </div>
@@ -538,7 +538,7 @@ export default function LifeQuizSection({
                   <button
                     type="button"
                     onClick={() => setBookingResult(null)}
-                    className="btn-float w-full px-4 py-2.5 text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg cursor-pointer"
+                    className="btn-float w-full px-4 py-2.5 text-sm font-medium text-slate-200 bg-[#1C1A17] border border-[#3A342B] hover:border-amber-400/60 rounded-lg cursor-pointer"
                   >
                     修改預約資訊
                   </button>

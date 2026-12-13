@@ -16,7 +16,7 @@ export default function Header({ onJumpToBooking }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 bg-[#0F2936] text-white border-b border-[#1E4356] shadow-xs">
+    <header className="sticky top-0 z-40 bg-[#081018] text-white border-b border-slate-800 shadow-sm">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-8">
         <a
           href="#top"
@@ -25,7 +25,7 @@ export default function Header({ onJumpToBooking }: HeaderProps) {
           SmartHeart
         </a>
 
-        <nav aria-label="主要導覽" className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-200">
+        <nav aria-label="主要導覽" className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
           {NAV_ITEMS.map((item) => (
             <a
               key={item.href}
@@ -41,7 +41,7 @@ export default function Header({ onJumpToBooking }: HeaderProps) {
           <button
             type="button"
             onClick={onJumpToBooking}
-            className="btn-float hidden sm:inline-flex items-center justify-center px-4 py-2 text-sm font-semibold text-white bg-[#0D7377] hover:bg-[#118C91] border border-[#5EEAD4]/30 rounded-lg whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5EEAD4]"
+            className="btn-float hidden sm:inline-flex items-center justify-center px-4 py-2 text-sm font-semibold text-white bg-[#0F766E] hover:bg-[#115E59] border border-[#2DD4BF]/35 rounded-lg whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5EEAD4]"
           >
             預約門市顧問
           </button>
@@ -51,7 +51,7 @@ export default function Header({ onJumpToBooking }: HeaderProps) {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? '關閉選單' : '開啟選單'}
             aria-expanded={mobileOpen}
-            className="btn-float md:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg text-slate-100 hover:bg-[#193E52] transition-colors cursor-pointer"
+            className="btn-float md:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg text-slate-100 hover:bg-slate-800 transition-colors cursor-pointer"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -59,13 +59,13 @@ export default function Header({ onJumpToBooking }: HeaderProps) {
       </div>
 
       {mobileOpen && (
-        <div className="md:hidden border-t border-[#1E4356] bg-[#0F2936] px-4 py-4 space-y-2">
+        <div className="md:hidden border-t border-slate-800 bg-[#081018] px-4 py-4 space-y-2">
           {NAV_ITEMS.map((item) => (
             <a
               key={item.href}
               href={item.href}
               onClick={() => setMobileOpen(false)}
-              className="block px-3 py-2.5 text-base font-medium text-slate-100 hover:bg-[#193E52] rounded-lg"
+              className="block px-3 py-2.5 text-base font-medium text-slate-100 hover:bg-slate-800 rounded-lg"
             >
               {item.label}
             </a>
@@ -76,7 +76,7 @@ export default function Header({ onJumpToBooking }: HeaderProps) {
               setMobileOpen(false);
               onJumpToBooking();
             }}
-            className="btn-float w-full mt-2 px-4 py-3 text-base font-semibold text-white bg-[#0D7377] hover:bg-[#118C91] rounded-lg cursor-pointer"
+            className="btn-float w-full mt-2 px-4 py-3 text-base font-semibold text-white bg-[#0F766E] hover:bg-[#115E59] rounded-lg cursor-pointer"
           >
             預約門市顧問
           </button>

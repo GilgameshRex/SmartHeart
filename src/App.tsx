@@ -81,7 +81,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F6F8F9] text-slate-900">
+    <div className="min-h-screen flex flex-col bg-[#111B24] text-slate-100">
       <Header onJumpToBooking={() => scrollToSection('quiz')} />
 
       <main className="flex-1">
