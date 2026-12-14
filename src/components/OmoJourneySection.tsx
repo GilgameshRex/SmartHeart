@@ -1,13 +1,14 @@
-import { Volume2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Volume2 } from 'lucide-react';
 import { useState } from 'react';
-import { FOUR_ASSIST_MECHANISMS, OMO_STEPS } from '../data/smartHeartData';
+import { FOUR_ASSIST_MECHANISMS, OMO_STEPS, PageId } from '../data/smartHeartData';
 import { speakTraditionalChinese } from '../utils/speech';
 
 interface OmoJourneySectionProps {
   seniorMode: boolean;
+  onNavigate: (page: PageId) => void;
 }
 
-export default function OmoJourneySection({ seniorMode }: OmoJourneySectionProps) {
+export default function OmoJourneySection({ seniorMode, onNavigate }: OmoJourneySectionProps) {
   const [selectedId, setSelectedId] = useState<string>(OMO_STEPS[0].id);
   const currentStep = OMO_STEPS.find((s) => s.id === selectedId) ?? OMO_STEPS[0];
 
@@ -30,7 +31,7 @@ export default function OmoJourneySection({ seniorMode }: OmoJourneySectionProps
             </h2>
           </div>
           <p className="text-sm text-slate-300 max-w-md">
-            點擊任一階段，查看顧客體驗、門市與區域技術支援，以及 SmartHeart 企業知識庫（RAG）的協作流程。
+            點擊任一階段，查看顧客體驗、門市與區域技術支援，以及 SmartPlanner 企業知識庫（RAG）的協作流程。
           </p>
         </div>
 
@@ -121,7 +122,7 @@ export default function OmoJourneySection({ seniorMode }: OmoJourneySectionProps
             </div>
 
             <div className="p-5 rounded-lg bg-[#0F2026] border border-teal-900/70">
-              <p className="text-xs font-semibold text-slate-400 mb-2">03. SmartHeart 系統與知識庫</p>
+              <p className="text-xs font-semibold text-slate-400 mb-2">03. SmartPlanner 系統與知識庫</p>
               <p className="text-slate-200 leading-relaxed text-sm sm:text-base">
                 {currentStep.backendSystem}
               </p>
@@ -142,6 +143,26 @@ export default function OmoJourneySection({ seniorMode }: OmoJourneySectionProps
               ))}
             </div>
           </div>
+        </div>
+
+        {/* Page Footer Navigation */}
+        <div className="mt-8 pt-6 border-t border-teal-900/60 flex flex-wrap items-center justify-between gap-4">
+          <button
+            type="button"
+            onClick={() => onNavigate('home')}
+            className="btn-float inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-slate-200 bg-[#152B32] border border-teal-800/70 hover:border-[#2DD4BF] rounded-lg cursor-pointer"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            返回首頁總覽
+          </button>
+          <button
+            type="button"
+            onClick={() => onNavigate('quiz')}
+            className="btn-float inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#0F766E] hover:bg-[#115E59] border border-[#2DD4BF]/35 rounded-lg cursor-pointer"
+          >
+            前往 3 分鐘生活情境測驗
+            <ArrowRight className="w-4 h-4" />
+          </button>
         </div>
       </div>
     </section>

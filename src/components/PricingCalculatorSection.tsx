@@ -1,8 +1,9 @@
-import { Check, Lightbulb, Minus, Plus, Speaker } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, Lightbulb, Minus, Plus, Speaker } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import {
   COMMERCIAL_GOVERNANCE_NOTES,
   LIGHTING_CATEGORIES,
+  PageId,
   POC_METRICS_SUMMARY,
   RENTAL_EQUIPMENT_ITEMS,
 } from '../data/smartHeartData';
@@ -16,6 +17,7 @@ interface PricingCalculatorSectionProps {
     addOnChoice: PlannerAddOnChoice;
     version: number;
   };
+  onNavigate: (page: PageId) => void;
 }
 
 type Stage3Tab = 'lighting' | 'rental';
@@ -24,6 +26,7 @@ type RentalMode = 'single' | 'monthly' | 'corporate';
 export default function PricingCalculatorSection({
   seniorMode,
   syncedPricing,
+  onNavigate,
 }: PricingCalculatorSectionProps) {
   const [needOnSiteSurvey, setNeedOnSiteSurvey] = useState(true);
   const [qualifiesOffset, setQualifiesOffset] = useState(true);
@@ -598,6 +601,26 @@ export default function PricingCalculatorSection({
               </ol>
             </div>
           </div>
+        </div>
+
+        {/* Page Footer Navigation */}
+        <div className="mt-8 pt-6 border-t border-emerald-900/50 flex flex-wrap items-center justify-between gap-4">
+          <button
+            type="button"
+            onClick={() => onNavigate('planner')}
+            className="btn-float inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-slate-200 bg-[#182924] border border-emerald-800/70 hover:border-[#2DD4BF] rounded-lg cursor-pointer"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            返回 SmartPlanner 互動體驗區
+          </button>
+          <button
+            type="button"
+            onClick={() => onNavigate('quiz')}
+            className="btn-float inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#0F766E] hover:bg-[#115E59] border border-[#2DD4BF]/35 rounded-lg cursor-pointer"
+          >
+            前往門市顧問預約
+            <ArrowRight className="w-4 h-4" />
+          </button>
         </div>
       </div>
     </section>

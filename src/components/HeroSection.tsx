@@ -1,12 +1,13 @@
 import { ArrowRight, Volume2, VolumeX } from 'lucide-react';
 import { useState } from 'react';
+import { PAGE_ITEMS, PageId } from '../data/smartHeartData';
 import { speakTraditionalChinese, stopSpeaking } from '../utils/speech';
 import FontSizeSlider from './FontSizeSlider';
 
 interface HeroSectionProps {
   fontSize: number;
   onChangeFontSize: (next: number) => void;
-  onStartQuiz: () => void;
+  onNavigate: (page: PageId) => void;
 }
 
 type LabSceneKey = 'elder' | 'eco' | 'ent';
@@ -59,7 +60,7 @@ const LAB_SCENES: Record<
   },
 };
 
-export default function HeroSection({ fontSize, onChangeFontSize, onStartQuiz }: HeroSectionProps) {
+export default function HeroSection({ fontSize, onChangeFontSize, onNavigate }: HeroSectionProps) {
   const [activeScene, setActiveScene] = useState<LabSceneKey>('elder');
   const [isSpeaking, setIsSpeaking] = useState(false);
 
@@ -84,7 +85,7 @@ export default function HeroSection({ fontSize, onChangeFontSize, onStartQuiz }:
         {/* Reading & Accessibility Toolbar */}
         <div className="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-slate-800">
           <div className="flex items-center gap-2 text-xs sm:text-sm text-slate-300">
-            <span className="font-semibold text-white">全國電子 · SmartHeart 智慧生活顧問平台</span>
+            <span className="font-semibold text-white">全國電子 · SmartPlanner 智慧生活顧問平台</span>
             <span aria-hidden="true">·</span>
             <span>讓科技更簡單，讓服務更有溫度</span>
           </div>
@@ -110,18 +111,19 @@ export default function HeroSection({ fontSize, onChangeFontSize, onStartQuiz }:
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <button
                 type="button"
-                onClick={onStartQuiz}
+                onClick={() => onNavigate('quiz')}
                 className="btn-float inline-flex items-center justify-center gap-2 px-6 py-3.5 text-base font-semibold text-white bg-[#0F766E] hover:bg-[#115E59] border border-[#2DD4BF]/35 rounded-lg whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5EEAD4]"
               >
                 開始 3 分鐘生活情境測驗
                 <ArrowRight className="w-4 h-4" />
               </button>
-              <a
-                href="#pricing"
-                className="btn-float inline-flex items-center justify-center px-4 py-3.5 text-base font-medium text-[#5EEAD4] hover:text-teal-200 underline underline-offset-4 rounded-lg whitespace-nowrap shrink-0"
+              <button
+                type="button"
+                onClick={() => onNavigate('pricing')}
+                className="btn-float inline-flex items-center justify-center px-4 py-3.5 text-base font-medium text-[#5EEAD4] hover:text-teal-200 underline underline-offset-4 rounded-lg whitespace-nowrap shrink-0 cursor-pointer"
               >
                 試算連網設定、照明與電器租賃
-              </a>
+              </button>
             </div>
           </div>
 
@@ -279,6 +281,35 @@ export default function HeroSection({ fontSize, onChangeFontSize, onStartQuiz }:
             <p className="text-xs font-medium text-slate-400">多元加值商業服務</p>
             <p className="mt-1 text-xl font-bold text-white tabular-nums">智慧照明 · 電器租賃</p>
             <p className="mt-1 text-xs text-slate-300">Home++ 照明整合、影音租賃與免消費回收</p>
+          </div>
+        </div>
+
+        {/* Dedicated Pages Quick Entry Grid */}
+        <div className="mt-10 pt-8 border-t border-slate-800">
+          <div className="flex flex-wrap items-baseline justify-between gap-2 mb-4">
+            <h2 className="text-base font-bold text-white">探索各功能專頁</h2>
+            <p className="text-xs text-slate-400">亦可隨時透過上方「瀏覽選單」切換頁面</p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            {PAGE_ITEMS.filter((p) => p.id !== 'home').map((item, idx) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => onNavigate(item.id)}
+                className="btn-float text-left p-4 rounded-xl bg-[#182632] border border-slate-700/80 hover:border-[#2DD4BF]/70 flex flex-col justify-between gap-3 cursor-pointer"
+              >
+                <div>
+                  <span className="text-xs font-mono-num font-semibold text-[#5EEAD4]">
+                    專頁 0{idx + 1}
+                  </span>
+                  <p className="mt-1 text-base font-bold text-white">{item.label}</p>
+                  <p className="mt-1 text-xs text-slate-300 leading-relaxed">{item.description}</p>
+                </div>
+                <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#5EEAD4]">
+                  進入頁面 <ArrowRight className="w-3.5 h-3.5" />
+                </span>
+              </button>
+            ))}
           </div>
         </div>
       </div>

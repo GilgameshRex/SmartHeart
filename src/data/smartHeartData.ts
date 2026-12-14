@@ -1,3 +1,43 @@
+export type PageId = 'home' | 'journey' | 'quiz' | 'planner' | 'pricing';
+
+export const PAGE_ITEMS: {
+  id: PageId;
+  label: string;
+  shortLabel: string;
+  description: string;
+}[] = [
+  {
+    id: 'home',
+    label: '首頁總覽',
+    shortLabel: '首頁',
+    description: '品牌核心精神、服務概覽與 Smart Living Lab 情境預覽',
+  },
+  {
+    id: 'journey',
+    label: 'OMO 五步顧問旅程',
+    shortLabel: '五步旅程',
+    description: '五步無縫服務體驗、三級智慧分流與四大輔助機制',
+  },
+  {
+    id: 'quiz',
+    label: '3 分鐘生活情境測驗',
+    shortLabel: '生活測驗',
+    description: '線上精準問診、生活型態代碼與 Digital City 門市預約',
+  },
+  {
+    id: 'planner',
+    label: 'SmartPlanner 互動體驗區',
+    shortLabel: '互動體驗',
+    description: '四步驟模擬門市 Copilot 配置與一鍵生成報價單',
+  },
+  {
+    id: 'pricing',
+    label: '加值計費與商業模式',
+    shortLabel: '計費試算',
+    description: '連網上限 $3,200 試算、Home++ 智慧照明、電器租賃與 PoC 指標',
+  },
+];
+
 export type PackageKey = 'elder' | 'eco' | 'ent';
 
 export interface OmoStep {
@@ -90,7 +130,7 @@ export const OMO_STEPS: OmoStep[] = [
     summary: '官網與 App 提供約 3 分鐘居家生活情境測驗，依家庭成員、需求與預算提供初步建議並預約門市顧問；不熟悉數位工具者亦可透過門市或電話取得協助。',
     customerAction: '填寫房型、成員與生活情境偏好並預約門市時段；長輩亦可由電話或親友協助預約。',
     frontlineSupport: '後台自動記錄需求並推播門市顧問姓名與預約時間，減少現場重複詢問。',
-    backendSystem: 'SmartHeart 系統建立需求標籤、生成預約代碼，並結合知識庫標記初步補助參考方向。',
+    backendSystem: 'SmartPlanner 系統建立需求標籤、生成預約代碼，並結合知識庫標記初步補助參考方向。',
     deliverable: '生活型態代碼 + 門市顧問預約',
     timingNote: '線上約 3 分鐘完成',
   },

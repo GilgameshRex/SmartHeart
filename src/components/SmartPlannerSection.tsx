@@ -112,7 +112,7 @@ export default function SmartPlannerSection({
     const homeLabel = QUIZ_OPTIONS.homeTypes.find((h) => h.id === homeType)?.label ?? '';
     const memberLabel = QUIZ_OPTIONS.households.find((h) => h.id === household)?.label ?? '';
     const lines = [
-      `【SmartHeart SmartPlanner 試算報價單】`,
+      `【SmartPlanner 智慧生活試算報價單】`,
       `空間配置：${homeLabel} · ${memberLabel}`,
       `體驗方案：${currentPkg.title}`,
       `裝置清單（共 ${totalDeviceCount} 台）：`,
@@ -750,7 +750,7 @@ export default function SmartPlannerSection({
                       onClick={() => onSyncToPricing(totalDeviceCount, hardwareSubtotal, addOnChoice)}
                       className="btn-float w-full mt-3 px-4 py-3 text-sm font-semibold text-white bg-[#0F766E] hover:bg-[#115E59] border border-[#2DD4BF]/35 rounded-lg cursor-pointer"
                     >
-                      帶入下方試算器檢視連網計費、照明與租賃試算
+                      前往「加值計費與商業模式」專頁試算
                     </button>
                   </div>
                 </div>

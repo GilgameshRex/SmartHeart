@@ -10,11 +10,9 @@ import {
   STORE_LOCATIONS,
 } from '../data/smartHeartData';
 import { speakTraditionalChinese } from '../utils/speech';
-import FontSizeSlider from './FontSizeSlider';
 
 interface LifeQuizSectionProps {
   fontSize: number;
-  onChangeFontSize: (next: number) => void;
   onApplyToPlanner: (quiz: QuizState, recommendedPackage: PackageKey) => void;
 }
 
@@ -26,7 +24,6 @@ const SCENARIO_CHOICES: { key: PackageKey; title: string; hint: string }[] = [
 
 export default function LifeQuizSection({
   fontSize,
-  onChangeFontSize,
   onApplyToPlanner,
 }: LifeQuizSectionProps) {
   const seniorMode = fontSize >= 18;
@@ -115,7 +112,7 @@ export default function LifeQuizSection({
   return (
     <section id="quiz" className="py-16 lg:py-20 bg-[#1C1A17] text-slate-100 border-b border-amber-900/50">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        {/* Header & Font Size Slider */}
+        {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div>
             <p className="text-sm font-semibold text-amber-300 mb-2">
@@ -125,10 +122,9 @@ export default function LifeQuizSection({
               先了解家庭成員與生活需求，不熟悉數位工具也可由門市或電話協助
             </h2>
           </div>
-
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
-            <FontSizeSlider fontSize={fontSize} onChangeFontSize={onChangeFontSize} />
-          </div>
+          <p className="text-sm text-slate-300 max-w-md">
+            完成 5 題生活評估後，立即取得專屬生活型態代碼、補助引導方向，並可直接預約 Digital City 門市顧問。
+          </p>
         </div>
 
         {/* Quiz Form or Result View */}
@@ -143,7 +139,7 @@ export default function LifeQuizSection({
                   type="button"
                   onClick={() =>
                     speakTraditionalChinese(
-                      '歡迎使用 SmartHeart 三分鐘居家問診，請依照家裡的房間大小、居住成員、操作習慣與最在意的需求點選選項。'
+                      '歡迎使用 SmartPlanner 三分鐘居家問診，請依照家裡的房間大小、居住成員、操作習慣與最在意的需求點選選項。'
                     )
                   }
                   className="btn-float inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-amber-100 bg-[#1C1A17] border border-amber-600/60 rounded-lg hover:border-amber-400 whitespace-nowrap shrink-0 cursor-pointer"
