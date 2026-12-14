@@ -1,6 +1,5 @@
 import { ArrowRight, CheckCircle2, RotateCcw, Volume2 } from 'lucide-react';
 import { FormEvent, useState } from 'react';
-import { useAuth } from '../contexts/AuthContext';
 import { useLanguage } from '../contexts/LanguageContext';
 import {
   evaluateLifestyleProfileByLang,
@@ -53,7 +52,6 @@ export default function LifeQuizSection({
   fontSize,
   onApplyToPlanner,
 }: LifeQuizSectionProps) {
-  const { user, saveLifestyleCode, saveBooking } = useAuth();
   const { lang } = useLanguage();
   const isEn = lang === 'en';
   const seniorMode = fontSize >= 18;
@@ -110,11 +108,6 @@ export default function LifeQuizSection({
     setSubmitted(true);
     setBookingResult(null);
     setBookingError('');
-    if (user?.emailVerified) {
-      void saveLifestyleCode(profile.code).catch((err) => {
-        console.error('Could not save lifestyle code:', err);
-      });
-    }
   };
 
   const handleReadSummary = () => {
@@ -156,18 +149,6 @@ export default function LifeQuizSection({
       name: cleanedName,
       familyProxy,
     });
-
-    if (user?.emailVerified) {
-      void saveBooking({
-        bookingCode: code,
-        advisor,
-        store: bookingStore,
-        slot: bookingSlot,
-        lifestyleCode: profile.code,
-      }).catch((err) => {
-        console.error('Could not persist booking to member record:', err);
-      });
-    }
   };
 
   const cardTextSize = seniorMode ? 'text-lg' : 'text-base';

@@ -115,7 +115,7 @@ export default function HeroSection({ fontSize, onChangeFontSize, onNavigate }: 
 
   const scenes = LAB_SCENES_BY_LANG[lang];
   const scene = scenes[activeScene];
-  const quickPages = getPageItems(lang).filter((p) => p.id !== 'home' && p.id !== 'member');
+  const quickPages = getPageItems(lang).filter((p) => p.id !== 'home');
 
   const handleVoiceDemo = () => {
     if (isSpeaking) {

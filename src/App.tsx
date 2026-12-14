@@ -7,22 +7,19 @@ import Header from './components/Header';
 import HeroSection from './components/HeroSection';
 import LanguageSwitcher from './components/LanguageSwitcher';
 import LifeQuizSection from './components/LifeQuizSection';
-import MemberPage, { MemberAuthTab } from './components/MemberPage';
 import OmoJourneySection from './components/OmoJourneySection';
 import PricingCalculatorSection from './components/PricingCalculatorSection';
 import SmartPlannerSection, { PlannerAddOnChoice } from './components/SmartPlannerSection';
-import { AuthProvider } from './contexts/AuthContext';
 import { LanguageProvider, useLanguage } from './contexts/LanguageContext';
 import { getPageItems, PackageKey, PageId, QuizState } from './data/smartHeartData';
 
-const VALID_PAGES = new Set<PageId>(['home', 'journey', 'quiz', 'planner', 'pricing', 'member']);
+const VALID_PAGES = new Set<PageId>(['home', 'journey', 'quiz', 'planner', 'pricing']);
 
 const PAGE_BAR_THEMES: Record<Exclude<PageId, 'home'>, string> = {
   journey: 'bg-[#102329] border-teal-900/60',
   quiz: 'bg-[#1C1A17] border-amber-900/50',
   planner: 'bg-[#131C2B] border-slate-700/70',
   pricing: 'bg-[#111E1A] border-emerald-900/50',
-  member: 'bg-[#131C28] border-slate-700/70',
 };
 
 function getPageFromHash(): PageId {
@@ -37,7 +34,6 @@ function AppShell() {
   const pageItems = getPageItems(lang);
 
   const [activePage, setActivePage] = useState<PageId>(() => getPageFromHash());
-  const [memberTab, setMemberTab] = useState<MemberAuthTab>('login');
   const [fontSize, setFontSize] = useState(16);
   const isLargeFont = fontSize >= 18;
 
@@ -87,10 +83,7 @@ function AppShell() {
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
 
-  const navigateTo = useCallback((page: PageId, authTab?: MemberAuthTab) => {
-    if (authTab) {
-      setMemberTab(authTab);
-    }
+  const navigateTo = useCallback((page: PageId) => {
     setActivePage(page);
     if (typeof window !== 'undefined') {
       const targetHash = `#${page}`;
@@ -128,7 +121,7 @@ function AppShell() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#111B24] text-slate-100">
-      <Header activePage={activePage} memberTab={memberTab} onNavigate={navigateTo} />
+      <Header activePage={activePage} onNavigate={navigateTo} />
 
       <main className="flex-1 flex flex-col">
         {activePage !== 'home' && (
@@ -192,14 +185,6 @@ function AppShell() {
               onNavigate={navigateTo}
             />
           )}
-
-          {activePage === 'member' && (
-            <MemberPage
-              initialTab={memberTab}
-              seniorMode={isLargeFont}
-              onNavigate={navigateTo}
-            />
-          )}
         </div>
       </main>
 
@@ -212,9 +197,7 @@ export default function App() {
   return (
     <ErrorBoundary>
       <LanguageProvider>
-        <AuthProvider>
-          <AppShell />
-        </AuthProvider>
+        <AppShell />
       </LanguageProvider>
     </ErrorBoundary>
   );

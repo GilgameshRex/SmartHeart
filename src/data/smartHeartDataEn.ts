@@ -45,12 +45,6 @@ export const PAGE_ITEMS_EN: {
     shortLabel: 'Pricing',
     description: 'Setup cap, Home++ lighting, and rentals',
   },
-  {
-    id: 'member',
-    label: 'Member',
-    shortLabel: 'Member',
-    description: 'Registration, sign-in, and saved bookings',
-  },
 ];
 
 export const OMO_STEPS_EN: OmoStep[] = [
