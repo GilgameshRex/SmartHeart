@@ -1,0 +1,117 @@
+{
+  "entities": {
+    "MemberProfile": {
+      "title": "MemberProfile",
+      "description": "SmartPlanner member account profile stored privately per authenticated user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Authenticated Firebase Auth UID matching document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Member display name.",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified member email address.",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "phone": {
+          "type": "string",
+          "description": "Optional contact phone number.",
+          "maxLength": 30
+        },
+        "preferredStore": {
+          "type": "string",
+          "description": "Preferred Digital City store branch.",
+          "maxLength": 100
+        },
+        "lifestyleCode": {
+          "type": "string",
+          "description": "Saved lifestyle profile code from the 3-minute quiz.",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": ["uid", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "MemberBooking": {
+      "title": "MemberBooking",
+      "description": "Store consultant appointment saved under an authenticated member.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "bookingCode": {
+          "type": "string",
+          "description": "Generated store booking reference code.",
+          "minLength": 4,
+          "maxLength": 30
+        },
+        "advisor": {
+          "type": "string",
+          "description": "Assigned store advisor title.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "store": {
+          "type": "string",
+          "description": "Selected Digital City store or phone option.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "slot": {
+          "type": "string",
+          "description": "Selected appointment time slot.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "lifestyleCode": {
+          "type": "string",
+          "description": "Associated quiz lifestyle code.",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        }
+      },
+      "required": ["uid", "bookingCode", "advisor", "store", "slot", "lifestyleCode", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/members/{userId}": {
+      "schema": { "$ref": "#/entities/MemberProfile" },
+      "description": "Private member profile documents containing user PII, readable and writable only by the owning verified user."
+    },
+    "/members/{userId}/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/MemberBooking" },
+      "description": "Saved consultant booking receipts belonging to a member."
+    }
+  }
+}

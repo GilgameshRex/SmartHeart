@@ -1,8 +1,10 @@
 import { ArrowRight, Volume2, VolumeX } from 'lucide-react';
 import { useState } from 'react';
-import { PAGE_ITEMS, PageId } from '../data/smartHeartData';
-import { speakTraditionalChinese, stopSpeaking } from '../utils/speech';
+import { AppLang, useLanguage } from '../contexts/LanguageContext';
+import { getPageItems, PageId } from '../data/smartHeartData';
+import { speakText, stopSpeaking } from '../utils/speech';
 import FontSizeSlider from './FontSizeSlider';
+import LanguageSwitcher from './LanguageSwitcher';
 
 interface HeroSectionProps {
   fontSize: number;
@@ -12,59 +14,108 @@ interface HeroSectionProps {
 
 type LabSceneKey = 'elder' | 'eco' | 'ent';
 
-const LAB_SCENES: Record<
-  LabSceneKey,
-  {
-    label: string;
-    title: string;
-    description: string;
-    voiceLine: string;
-    activeZones: { id: string; name: string; status: string; x: number; y: number }[];
-  }
-> = {
-  elder: {
-    label: '銀髮起夜守護',
-    title: '不需學手機，起床微光自動引導',
-    description: '感應長輩凌晨下床後自動開啟 20% 柔光走廊燈，浴室久留未動即時推播家人手機，並支援一句話語音緊急通話。',
-    voiceLine: '早安，現在室溫 25 度，客廳微光已為您亮起。',
-    activeZones: [
-      { id: 'bedroom', name: '主臥毫米波感應', status: '起夜偵測中', x: 18, y: 24 },
-      { id: 'hall', name: '走廊微光夜燈', status: '柔光 20%', x: 48, y: 46 },
-      { id: 'door', name: '玄關智慧門鎖', status: '已自動上鎖', x: 18, y: 74 },
-      { id: 'bedside', name: '床頭緊急按鈕', status: '待命連線', x: 74, y: 70 },
-    ],
+interface LabScene {
+  label: string;
+  title: string;
+  description: string;
+  voiceLine: string;
+  activeZones: { id: string; name: string; status: string; x: number; y: number }[];
+}
+
+const LAB_SCENES_BY_LANG: Record<AppLang, Record<LabSceneKey, LabScene>> = {
+  zh: {
+    elder: {
+      label: '銀髮起夜守護',
+      title: '不需學手機，起床微光自動引導',
+      description:
+        '感應長輩凌晨下床後自動開啟 20% 柔光走廊燈，浴室久留未動即時推播家人手機，並支援一句話語音緊急通話。',
+      voiceLine: '早安，現在室溫 25 度，客廳微光已為您亮起。',
+      activeZones: [
+        { id: 'bedroom', name: '主臥毫米波感應', status: '起夜偵測中', x: 18, y: 24 },
+        { id: 'hall', name: '走廊微光夜燈', status: '柔光 20%', x: 48, y: 46 },
+        { id: 'door', name: '玄關智慧門鎖', status: '已自動上鎖', x: 18, y: 74 },
+        { id: 'bedside', name: '床頭緊急按鈕', status: '待命連線', x: 74, y: 70 },
+      ],
+    },
+    eco: {
+      label: '離家自動節能',
+      title: '抓出待機吃電怪獸，濕度高自動除濕',
+      description:
+        '全家出門自動關閉客廳冷氣與電視待機電源，梅雨季濕度超過 65% 自動啟動除濕，能源看板即時顯示本日度數。',
+      voiceLine: '已啟動離家節能模式，客廳冷氣與待機插座已關閉。',
+      activeZones: [
+        { id: 'ac', name: '客廳變頻冷氣', status: '節能待機', x: 64, y: 24 },
+        { id: 'dehum', name: '智慧除濕模組', status: '維持 55% RH', x: 24, y: 36 },
+        { id: 'plug', name: '電視櫃智慧插座', status: '切斷待機電', x: 74, y: 60 },
+        { id: 'panel', name: '玄關能源看板', status: '今日 6.4 度', x: 22, y: 74 },
+      ],
+    },
+    ent: {
+      label: '劇院聲光連動',
+      title: '收起五支遙控器，一句話切換家庭劇院',
+      description:
+        '透過 Matter 跨品牌協定串聯 65 吋電視、全景聲霸與背牆調光燈條，語音指令一出口即同步進入觀影氛圍。',
+      voiceLine: '劇院模式已開啟，客廳燈光調暗並切換環繞音效。',
+      activeZones: [
+        { id: 'tv', name: '65 吋連網電視', status: '劇院訊源', x: 56, y: 24 },
+        { id: 'sound', name: '全景聲霸', status: '劇院音效', x: 56, y: 46 },
+        { id: 'light', name: '沙發情境燈條', status: '暖橘 10%', x: 22, y: 52 },
+        { id: 'hub', name: '語音中控音箱', status: '語音待命中', x: 76, y: 66 },
+      ],
+    },
   },
-  eco: {
-    label: '離家自動節能',
-    title: '抓出待機吃電怪獸，濕度高自動除濕',
-    description: '全家出門自動關閉客廳冷氣與電視待機電源，梅雨季濕度超過 65% 自動啟動除濕，能源看板即時顯示本日度數。',
-    voiceLine: '已啟動離家節能模式，客廳冷氣與待機插座已關閉。',
-    activeZones: [
-      { id: 'ac', name: '客廳變頻冷氣', status: '節能待機', x: 64, y: 24 },
-      { id: 'dehum', name: '智慧除濕模組', status: '維持 55% RH', x: 24, y: 36 },
-      { id: 'plug', name: '電視櫃智慧插座', status: '切斷待機電', x: 74, y: 60 },
-      { id: 'panel', name: '玄關能源看板', status: '今日 6.4 度', x: 22, y: 74 },
-    ],
-  },
-  ent: {
-    label: '劇院聲光連動',
-    title: '收起五支遙控器，一句話切換家庭劇院',
-    description: '透過 Matter 跨品牌協定串聯 65 吋電視、全景聲霸與背牆調光燈條，語音指令一出口即同步進入觀影氛圍。',
-    voiceLine: '劇院模式已開啟，客廳燈光調暗並切換環繞音效。',
-    activeZones: [
-      { id: 'tv', name: '65 吋連網電視', status: '劇院訊源', x: 56, y: 24 },
-      { id: 'sound', name: '全景聲霸', status: '劇院音效', x: 56, y: 46 },
-      { id: 'light', name: '沙發情境燈條', status: '暖橘 10%', x: 22, y: 52 },
-      { id: 'hub', name: '語音中控音箱', status: '語音待命中', x: 76, y: 66 },
-    ],
+  en: {
+    elder: {
+      label: 'Night Safety',
+      title: 'Hands-Free Night Lighting Without App Learning',
+      description:
+        'Detects midnight footsteps and gently illuminates hallway path lights at 20%, checks extended bathroom stays, and enables one-phrase voice alerts.',
+      voiceLine: 'Good morning. Room temperature is 25 degrees, and gentle living room lighting is on.',
+      activeZones: [
+        { id: 'bedroom', name: 'Bedside Sensor', status: 'Monitoring', x: 18, y: 24 },
+        { id: 'hall', name: 'Hallway Night Light', status: 'Soft 20%', x: 48, y: 46 },
+        { id: 'door', name: 'Smart Entry Lock', status: 'Auto-Locked', x: 18, y: 74 },
+        { id: 'bedside', name: 'SOS Call Button', status: 'Ready', x: 74, y: 70 },
+      ],
+    },
+    eco: {
+      label: 'Away Eco',
+      title: 'Cut Standby Waste & Auto-Manage Humidity',
+      description:
+        'Turns off living room AC and phantom TV standby outlets on departure, starts dehumidifying above 65% RH, and tracks kWh on your home dashboard.',
+      voiceLine: 'Away Eco mode enabled. Living room AC and standby outlets are now off.',
+      activeZones: [
+        { id: 'ac', name: 'Inverter AC', status: 'Eco Standby', x: 64, y: 24 },
+        { id: 'dehum', name: 'Smart Dehumidifier', status: 'Target 55% RH', x: 24, y: 36 },
+        { id: 'plug', name: 'Smart Outlets', status: 'Standby Cut', x: 74, y: 60 },
+        { id: 'panel', name: 'Energy Panel', status: '6.4 kWh Today', x: 22, y: 74 },
+      ],
+    },
+    ent: {
+      label: 'Home Cinema',
+      title: 'Put Away Five Remotes With One Voice Scene',
+      description:
+        'Links 65-inch 4K TV, surround soundbar, and tunable backlight strips over Matter—switching audio and mood lighting with a single command.',
+      voiceLine: 'Cinema mode activated. Living room lights dimmed and surround sound enabled.',
+      activeZones: [
+        { id: 'tv', name: '65" Smart TV', status: 'Cinema Input', x: 56, y: 24 },
+        { id: 'sound', name: 'Soundbar', status: 'Surround Mode', x: 56, y: 46 },
+        { id: 'light', name: 'Mood Light Strip', status: 'Warm 10%', x: 22, y: 52 },
+        { id: 'hub', name: 'Voice Hub', status: 'Listening', x: 76, y: 66 },
+      ],
+    },
   },
 };
 
 export default function HeroSection({ fontSize, onChangeFontSize, onNavigate }: HeroSectionProps) {
+  const { lang } = useLanguage();
+  const isEn = lang === 'en';
   const [activeScene, setActiveScene] = useState<LabSceneKey>('elder');
   const [isSpeaking, setIsSpeaking] = useState(false);
 
-  const scene = LAB_SCENES[activeScene];
+  const scenes = LAB_SCENES_BY_LANG[lang];
+  const scene = scenes[activeScene];
+  const quickPages = getPageItems(lang).filter((p) => p.id !== 'home' && p.id !== 'member');
 
   const handleVoiceDemo = () => {
     if (isSpeaking) {
@@ -72,25 +123,34 @@ export default function HeroSection({ fontSize, onChangeFontSize, onNavigate }: 
       setIsSpeaking(false);
       return;
     }
-    const ok = speakTraditionalChinese(scene.voiceLine);
+    const ok = speakText(scene.voiceLine, lang);
     if (ok) {
       setIsSpeaking(true);
-      window.setTimeout(() => setIsSpeaking(false), 3800);
+      window.setTimeout(() => setIsSpeaking(false), 4000);
     }
   };
 
   return (
     <section id="top" className="border-b border-slate-800 bg-[#111B24] text-slate-100">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-12 lg:pt-8 lg:pb-16">
-        {/* Reading & Accessibility Toolbar */}
+        {/* Reading, Language & Accessibility Toolbar */}
         <div className="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-slate-800">
           <div className="flex items-center gap-2 text-xs sm:text-sm text-slate-300">
-            <span className="font-semibold text-white">全國電子 · SmartPlanner 智慧生活顧問平台</span>
+            <span className="font-semibold text-white">
+              {isEn
+                ? 'ELife · SmartPlanner Advisory Platform'
+                : '全國電子 · SmartPlanner 智慧生活顧問平台'}
+            </span>
             <span aria-hidden="true">·</span>
-            <span>讓科技更簡單，讓服務更有溫度</span>
+            <span>
+              {isEn ? 'Simpler Tech, Warmer Service' : '讓科技更簡單，讓服務更有溫度'}
+            </span>
           </div>
 
-          <FontSizeSlider fontSize={fontSize} onChangeFontSize={onChangeFontSize} />
+          <div className="flex flex-wrap items-center gap-3">
+            <LanguageSwitcher />
+            <FontSizeSlider fontSize={fontSize} onChangeFontSize={onChangeFontSize} />
+          </div>
         </div>
 
         {/* Hero 2-Column Split */}
@@ -98,13 +158,19 @@ export default function HeroSection({ fontSize, onChangeFontSize, onNavigate }: 
           <div className="lg:col-span-6 flex flex-col justify-between">
             <div>
               <p className="text-sm font-semibold text-[#5EEAD4] mb-3">
-                科技有智慧 · 服務有溫度 · 生活更揪感心
+                {isEn
+                  ? 'Smart Tech · Human Warmth · Everyday Peace of Mind'
+                  : '科技有智慧 · 服務有溫度 · 生活更揪感心'}
               </p>
               <h1 className="font-bold tracking-tight text-white text-balance leading-[1.2] text-3xl sm:text-[2.75rem]">
-                讓科技更簡單，把專業顧問與溫暖服務帶進每個家
+                {isEn
+                  ? 'Make Smart Living Simple With Caring In-Store & Home Advisors'
+                  : '讓科技更簡單，把專業顧問與溫暖服務帶進每個家'}
               </h1>
               <p className="mt-5 text-slate-300 leading-relaxed max-w-xl text-base sm:text-lg">
-                以 65 歲以上銀髮族與重視生活品質的家庭為核心：先完成約 3 分鐘線上問診，再到 Digital City 門市透過 AI 機器人、智慧型儀表板與真人顧問體驗，搭配到府量測、15 台內全屋連網、Home++ 智慧照明整合及活動電器租賃服務。
+                {isEn
+                  ? 'Designed for seniors 65+ and modern families: complete a 3-minute online assessment, experience Digital City AI robots and zone dashboards, then enjoy on-site surveys, 15-device whole-home pairing, Home++ smart lighting, and AV rentals.'
+                  : '以 65 歲以上銀髮族與重視生活品質的家庭為核心：先完成約 3 分鐘線上問診，再到 Digital City 門市透過 AI 機器人、智慧型儀表板與真人顧問體驗，搭配到府量測、15 台內全屋連網、Home++ 智慧照明整合及活動電器租賃服務。'}
               </p>
             </div>
 
@@ -114,7 +180,7 @@ export default function HeroSection({ fontSize, onChangeFontSize, onNavigate }: 
                 onClick={() => onNavigate('quiz')}
                 className="btn-float inline-flex items-center justify-center gap-2 px-6 py-3.5 text-base font-semibold text-white bg-[#0F766E] hover:bg-[#115E59] border border-[#2DD4BF]/35 rounded-lg whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5EEAD4]"
               >
-                開始 3 分鐘生活情境測驗
+                {isEn ? 'Start 3-Min Lifestyle Quiz' : '開始 3 分鐘生活情境測驗'}
                 <ArrowRight className="w-4 h-4" />
               </button>
               <button
@@ -122,7 +188,7 @@ export default function HeroSection({ fontSize, onChangeFontSize, onNavigate }: 
                 onClick={() => onNavigate('pricing')}
                 className="btn-float inline-flex items-center justify-center px-4 py-3.5 text-base font-medium text-[#5EEAD4] hover:text-teal-200 underline underline-offset-4 rounded-lg whitespace-nowrap shrink-0 cursor-pointer"
               >
-                試算連網設定、照明與電器租賃
+                {isEn ? 'Estimate Setup, Lighting & Rentals' : '試算連網設定、照明與電器租賃'}
               </button>
             </div>
           </div>
@@ -133,15 +199,17 @@ export default function HeroSection({ fontSize, onChangeFontSize, onNavigate }: 
               <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                 <div>
                   <h2 className="text-base font-semibold text-white">
-                    Smart Living Lab 情境預覽
+                    {isEn ? 'Smart Living Lab Preview' : 'Smart Living Lab 情境預覽'}
                   </h2>
                   <p className="text-xs text-slate-400 mt-0.5">
-                    點擊切換居家情境，體驗跨裝置聯動效果
+                    {isEn
+                      ? 'Switch presets to preview cross-device automation'
+                      : '點擊切換居家情境，體驗跨裝置聯動效果'}
                   </p>
                 </div>
 
                 <div className="flex items-center gap-1 p-1 bg-[#0F1922] border border-slate-700 rounded-lg">
-                  {(Object.keys(LAB_SCENES) as LabSceneKey[]).map((key) => (
+                  {(Object.keys(scenes) as LabSceneKey[]).map((key) => (
                     <button
                       key={key}
                       type="button"
@@ -152,7 +220,7 @@ export default function HeroSection({ fontSize, onChangeFontSize, onNavigate }: 
                           : 'text-slate-300 hover:text-white'
                       }`}
                     >
-                      {LAB_SCENES[key].label}
+                      {scenes[key].label}
                     </button>
                   ))}
                 </div>
@@ -163,7 +231,7 @@ export default function HeroSection({ fontSize, onChangeFontSize, onNavigate }: 
                 <svg
                   viewBox="0 0 400 210"
                   role="img"
-                  aria-label={`${scene.label} 居家設備配置圖`}
+                  aria-label={isEn ? `${scene.label} smart home floorplan` : `${scene.label} 居家設備配置圖`}
                   className="w-full h-auto"
                 >
                   <rect
@@ -181,16 +249,16 @@ export default function HeroSection({ fontSize, onChangeFontSize, onNavigate }: 
                   <line x1="255" y1="115" x2="386" y2="115" stroke="#334155" strokeWidth="1.5" />
 
                   <text x="26" y="34" fontSize="11" fill="#94A3B8" fontWeight="600">
-                    主臥／長輩房
+                    {isEn ? 'Master / Senior Room' : '主臥／長輩房'}
                   </text>
                   <text x="180" y="34" fontSize="11" fill="#94A3B8" fontWeight="600">
-                    客廳公共區
+                    {isEn ? 'Living Room' : '客廳公共區'}
                   </text>
                   <text x="26" y="136" fontSize="11" fill="#94A3B8" fontWeight="600">
-                    玄關大門
+                    {isEn ? 'Entryway' : '玄關大門'}
                   </text>
                   <text x="268" y="136" fontSize="11" fill="#94A3B8" fontWeight="600">
-                    衛浴／書房區
+                    {isEn ? 'Bath / Study' : '衛浴／書房區'}
                   </text>
 
                   {scene.activeZones.map((zone) => {
@@ -222,11 +290,19 @@ export default function HeroSection({ fontSize, onChangeFontSize, onNavigate }: 
                     return (
                       <g key={zone.id}>
                         <circle cx={cx} cy={cy} r="7" fill="#2DD4BF" />
-                        <circle cx={cx} cy={cy} r="11" fill="none" stroke="#2DD4BF" strokeOpacity="0.4" strokeWidth="1.5" />
+                        <circle
+                          cx={cx}
+                          cy={cy}
+                          r="11"
+                          fill="none"
+                          stroke="#2DD4BF"
+                          strokeOpacity="0.4"
+                          strokeWidth="1.5"
+                        />
                         <rect
-                          x={cx - 46}
+                          x={cx - 48}
                           y={cy + 13}
-                          width="92"
+                          width="96"
                           height="24"
                           rx="4"
                           fill="#1E293B"
@@ -253,45 +329,87 @@ export default function HeroSection({ fontSize, onChangeFontSize, onNavigate }: 
                   className="btn-float inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-[#5EEAD4] bg-[#0F1922] border border-[#2DD4BF]/40 hover:bg-[#132933] rounded-lg whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   {isSpeaking ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
-                  {isSpeaking ? '停止語音示範' : '試聽語音提示'}
+                  {isSpeaking
+                    ? isEn
+                      ? 'Stop Audio'
+                      : '停止語音示範'
+                    : isEn
+                    ? 'Play Voice'
+                    : '試聽語音提示'}
                 </button>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Full-Width 4-Column Service Snapshot Strip below Hero */}
+        {/* Full-Width 4-Column Service Snapshot Strip */}
         <div className="mt-10 pt-8 border-t border-slate-800 grid grid-cols-2 lg:grid-cols-4 gap-6">
           <div>
-            <p className="text-xs font-medium text-slate-400">線上與門市初步諮詢</p>
-            <p className="mt-1 text-xl font-bold text-white tabular-nums">NT$ 0 免費問診</p>
-            <p className="mt-1 text-xs text-slate-300">Digital City 門市 5 個自助接觸點分流體驗</p>
+            <p className="text-xs font-medium text-slate-400">
+              {isEn ? 'Online & In-Store Consultation' : '線上與門市初步諮詢'}
+            </p>
+            <p className="mt-1 text-xl font-bold text-white tabular-nums">
+              {isEn ? 'NT$ 0 Free Triage' : 'NT$ 0 免費問診'}
+            </p>
+            <p className="mt-1 text-xs text-slate-300">
+              {isEn
+                ? '5 self-service touchpoints in Digital City stores'
+                : 'Digital City 門市 5 個自助接觸點分流體驗'}
+            </p>
           </div>
           <div>
-            <p className="text-xs font-medium text-slate-400">到府精準診斷評估</p>
-            <p className="mt-1 text-xl font-bold text-white tabular-nums">NT$ 800（滿額折抵）</p>
-            <p className="mt-1 text-xs text-slate-300">符合條件商品或設定滿 $2,500 全額折抵</p>
+            <p className="text-xs font-medium text-slate-400">
+              {isEn ? 'On-Site Home Survey' : '到府精準診斷評估'}
+            </p>
+            <p className="mt-1 text-xl font-bold text-white tabular-nums">
+              {isEn ? 'NT$ 800 (Waived)' : 'NT$ 800（滿額折抵）'}
+            </p>
+            <p className="mt-1 text-xs text-slate-300">
+              {isEn
+                ? '100% waived with qualifying order ≥ NT$ 2,500'
+                : '符合條件商品或設定滿 $2,500 全額折抵'}
+            </p>
           </div>
           <div>
-            <p className="text-xs font-medium text-slate-400">智慧家電連網設定</p>
+            <p className="text-xs font-medium text-slate-400">
+              {isEn ? 'Smart Device Pairing' : '智慧家電連網設定'}
+            </p>
             <p className="mt-1 text-xl font-bold text-white tabular-nums">NT$ 1,200 – 3,200</p>
-            <p className="mt-1 text-xs text-slate-300">含 5 台設備，單次標準上限 15 台封頂計價</p>
+            <p className="mt-1 text-xs text-slate-300">
+              {isEn
+                ? 'Includes 5 devices, capped at 15 devices/visit'
+                : '含 5 台設備，單次標準上限 15 台封頂計價'}
+            </p>
           </div>
           <div>
-            <p className="text-xs font-medium text-slate-400">多元加值商業服務</p>
-            <p className="mt-1 text-xl font-bold text-white tabular-nums">智慧照明 · 電器租賃</p>
-            <p className="mt-1 text-xs text-slate-300">Home++ 照明整合、影音租賃與免消費回收</p>
+            <p className="text-xs font-medium text-slate-400">
+              {isEn ? 'Integrated Services' : '多元加值商業服務'}
+            </p>
+            <p className="mt-1 text-xl font-bold text-white tabular-nums">
+              {isEn ? 'Lighting · Rentals' : '智慧照明 · 電器租賃'}
+            </p>
+            <p className="mt-1 text-xs text-slate-300">
+              {isEn
+                ? 'Home++ lighting, AV rentals & free recycling'
+                : 'Home++ 照明整合、影音租賃與免消費回收'}
+            </p>
           </div>
         </div>
 
         {/* Dedicated Pages Quick Entry Grid */}
         <div className="mt-10 pt-8 border-t border-slate-800">
           <div className="flex flex-wrap items-baseline justify-between gap-2 mb-4">
-            <h2 className="text-base font-bold text-white">探索各功能專頁</h2>
-            <p className="text-xs text-slate-400">亦可隨時透過上方「瀏覽選單」切換頁面</p>
+            <h2 className="text-base font-bold text-white">
+              {isEn ? 'Explore Dedicated Pages' : '探索各功能專頁'}
+            </h2>
+            <p className="text-xs text-slate-400">
+              {isEn
+                ? 'Or switch anytime via the Menu above'
+                : '亦可隨時透過上方「選單」切換頁面'}
+            </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-            {PAGE_ITEMS.filter((p) => p.id !== 'home').map((item, idx) => (
+            {quickPages.map((item, idx) => (
               <button
                 key={item.id}
                 type="button"
@@ -300,13 +418,13 @@ export default function HeroSection({ fontSize, onChangeFontSize, onNavigate }: 
               >
                 <div>
                   <span className="text-xs font-mono-num font-semibold text-[#5EEAD4]">
-                    專頁 0{idx + 1}
+                    {isEn ? `Page 0${idx + 1}` : `專頁 0${idx + 1}`}
                   </span>
                   <p className="mt-1 text-base font-bold text-white">{item.label}</p>
                   <p className="mt-1 text-xs text-slate-300 leading-relaxed">{item.description}</p>
                 </div>
                 <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#5EEAD4]">
-                  進入頁面 <ArrowRight className="w-3.5 h-3.5" />
+                  {isEn ? 'Open Page' : '進入頁面'} <ArrowRight className="w-3.5 h-3.5" />
                 </span>
               </button>
             ))}

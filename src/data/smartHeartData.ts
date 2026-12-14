@@ -1,4 +1,4 @@
-export type PageId = 'home' | 'journey' | 'quiz' | 'planner' | 'pricing';
+export type PageId = 'home' | 'journey' | 'quiz' | 'planner' | 'pricing' | 'member';
 
 export const PAGE_ITEMS: {
   id: PageId;
@@ -8,33 +8,39 @@ export const PAGE_ITEMS: {
 }[] = [
   {
     id: 'home',
-    label: '首頁總覽',
+    label: '首頁',
     shortLabel: '首頁',
-    description: '品牌核心精神、服務概覽與 Smart Living Lab 情境預覽',
+    description: '品牌核心精神與情境預覽',
   },
   {
     id: 'journey',
-    label: 'OMO 五步顧問旅程',
+    label: '五步旅程',
     shortLabel: '五步旅程',
-    description: '五步無縫服務體驗、三級智慧分流與四大輔助機制',
+    description: 'OMO 顧問旅程與三級分流',
   },
   {
     id: 'quiz',
-    label: '3 分鐘生活情境測驗',
+    label: '生活測驗',
     shortLabel: '生活測驗',
-    description: '線上精準問診、生活型態代碼與 Digital City 門市預約',
+    description: '3 分鐘問診與門市預約',
   },
   {
     id: 'planner',
-    label: 'SmartPlanner 互動體驗區',
+    label: '互動體驗',
     shortLabel: '互動體驗',
-    description: '四步驟模擬門市 Copilot 配置與一鍵生成報價單',
+    description: '四步驟配置與一鍵報價單',
   },
   {
     id: 'pricing',
-    label: '加值計費與商業模式',
+    label: '計費試算',
     shortLabel: '計費試算',
-    description: '連網上限 $3,200 試算、Home++ 智慧照明、電器租賃與 PoC 指標',
+    description: '連網費、智慧照明與電器租賃',
+  },
+  {
+    id: 'member',
+    label: '會員中心',
+    shortLabel: '會員',
+    description: '會員註冊、登入與預約紀錄',
   },
 ];
 
@@ -674,3 +680,67 @@ export const POC_METRICS_SUMMARY = {
   ],
   disclaimer: '註：上述預算金額與績效指標皆為企劃試營運階段之假設性估算與目標，須透過實際營運數據驗證，不代表已達成的成果。',
 };
+
+import {
+  ADVISOR_NAMES_EN,
+  COMMERCIAL_GOVERNANCE_NOTES_EN,
+  evaluateLifestyleProfileEn,
+  EXPERIENCE_PACKAGES_EN,
+  FOUR_ASSIST_MECHANISMS_EN,
+  LIGHTING_CATEGORIES_EN,
+  OMO_STEPS_EN,
+  PAGE_ITEMS_EN,
+  POC_METRICS_SUMMARY_EN,
+  QUIZ_OPTIONS_EN,
+  RENTAL_EQUIPMENT_ITEMS_EN,
+  STORE_LOCATIONS_EN,
+} from './smartHeartDataEn';
+
+export function getPageItems(lang: 'zh' | 'en') {
+  return lang === 'en' ? PAGE_ITEMS_EN : PAGE_ITEMS;
+}
+
+export function getOmoSteps(lang: 'zh' | 'en') {
+  return lang === 'en' ? OMO_STEPS_EN : OMO_STEPS;
+}
+
+export function getFourAssistMechanisms(lang: 'zh' | 'en') {
+  return lang === 'en' ? FOUR_ASSIST_MECHANISMS_EN : FOUR_ASSIST_MECHANISMS;
+}
+
+export function getQuizOptions(lang: 'zh' | 'en') {
+  return lang === 'en' ? QUIZ_OPTIONS_EN : QUIZ_OPTIONS;
+}
+
+export function getStoreLocations(lang: 'zh' | 'en') {
+  return lang === 'en' ? STORE_LOCATIONS_EN : STORE_LOCATIONS;
+}
+
+export function getAdvisorNames(lang: 'zh' | 'en') {
+  return lang === 'en' ? ADVISOR_NAMES_EN : ADVISOR_NAMES;
+}
+
+export function evaluateLifestyleProfileByLang(quiz: QuizState, lang: 'zh' | 'en') {
+  return lang === 'en' ? evaluateLifestyleProfileEn(quiz) : evaluateLifestyleProfile(quiz);
+}
+
+export function getExperiencePackages(lang: 'zh' | 'en') {
+  return lang === 'en' ? EXPERIENCE_PACKAGES_EN : EXPERIENCE_PACKAGES;
+}
+
+export function getLightingCategories(lang: 'zh' | 'en') {
+  return lang === 'en' ? LIGHTING_CATEGORIES_EN : LIGHTING_CATEGORIES;
+}
+
+export function getRentalEquipmentItems(lang: 'zh' | 'en') {
+  return lang === 'en' ? RENTAL_EQUIPMENT_ITEMS_EN : RENTAL_EQUIPMENT_ITEMS;
+}
+
+export function getCommercialGovernanceNotes(lang: 'zh' | 'en') {
+  return lang === 'en' ? COMMERCIAL_GOVERNANCE_NOTES_EN : COMMERCIAL_GOVERNANCE_NOTES;
+}
+
+export function getPocMetricsSummary(lang: 'zh' | 'en') {
+  return lang === 'en' ? POC_METRICS_SUMMARY_EN : POC_METRICS_SUMMARY;
+}
+

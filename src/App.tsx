@@ -1,22 +1,28 @@
 import { ArrowLeft } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
+import ErrorBoundary from './components/ErrorBoundary';
 import FontSizeSlider from './components/FontSizeSlider';
 import Footer from './components/Footer';
 import Header from './components/Header';
 import HeroSection from './components/HeroSection';
+import LanguageSwitcher from './components/LanguageSwitcher';
 import LifeQuizSection from './components/LifeQuizSection';
+import MemberPage, { MemberAuthTab } from './components/MemberPage';
 import OmoJourneySection from './components/OmoJourneySection';
 import PricingCalculatorSection from './components/PricingCalculatorSection';
 import SmartPlannerSection, { PlannerAddOnChoice } from './components/SmartPlannerSection';
-import { PAGE_ITEMS, PackageKey, PageId, QuizState } from './data/smartHeartData';
+import { AuthProvider } from './contexts/AuthContext';
+import { LanguageProvider, useLanguage } from './contexts/LanguageContext';
+import { getPageItems, PackageKey, PageId, QuizState } from './data/smartHeartData';
 
-const VALID_PAGES = new Set<PageId>(['home', 'journey', 'quiz', 'planner', 'pricing']);
+const VALID_PAGES = new Set<PageId>(['home', 'journey', 'quiz', 'planner', 'pricing', 'member']);
 
 const PAGE_BAR_THEMES: Record<Exclude<PageId, 'home'>, string> = {
   journey: 'bg-[#102329] border-teal-900/60',
   quiz: 'bg-[#1C1A17] border-amber-900/50',
   planner: 'bg-[#131C2B] border-slate-700/70',
   pricing: 'bg-[#111E1A] border-emerald-900/50',
+  member: 'bg-[#131C28] border-slate-700/70',
 };
 
 function getPageFromHash(): PageId {
@@ -25,8 +31,13 @@ function getPageFromHash(): PageId {
   return VALID_PAGES.has(raw) ? raw : 'home';
 }
 
-export default function App() {
+function AppShell() {
+  const { lang } = useLanguage();
+  const isEn = lang === 'en';
+  const pageItems = getPageItems(lang);
+
   const [activePage, setActivePage] = useState<PageId>(() => getPageFromHash());
+  const [memberTab, setMemberTab] = useState<MemberAuthTab>('login');
   const [fontSize, setFontSize] = useState(16);
   const isLargeFont = fontSize >= 18;
 
@@ -76,7 +87,10 @@ export default function App() {
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
 
-  const navigateTo = useCallback((page: PageId) => {
+  const navigateTo = useCallback((page: PageId, authTab?: MemberAuthTab) => {
+    if (authTab) {
+      setMemberTab(authTab);
+    }
     setActivePage(page);
     if (typeof window !== 'undefined') {
       const targetHash = `#${page}`;
@@ -110,11 +124,11 @@ export default function App() {
     navigateTo('pricing');
   };
 
-  const currentPageMeta = PAGE_ITEMS.find((p) => p.id === activePage) ?? PAGE_ITEMS[0];
+  const currentPageMeta = pageItems.find((p) => p.id === activePage) ?? pageItems[0];
 
   return (
     <div className="min-h-screen flex flex-col bg-[#111B24] text-slate-100">
-      <Header activePage={activePage} onNavigate={navigateTo} />
+      <Header activePage={activePage} memberTab={memberTab} onNavigate={navigateTo} />
 
       <main className="flex-1 flex flex-col">
         {activePage !== 'home' && (
@@ -127,7 +141,7 @@ export default function App() {
                   className="btn-float inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900/60 border border-slate-700 hover:border-[#2DD4BF] text-slate-100 font-medium cursor-pointer"
                 >
                   <ArrowLeft className="w-3.5 h-3.5 text-[#5EEAD4]" />
-                  返回首頁總覽
+                  {isEn ? 'Back to Home' : '返回首頁'}
                 </button>
                 <span aria-hidden="true" className="text-slate-500">
                   /
@@ -135,7 +149,10 @@ export default function App() {
                 <span className="font-semibold text-[#5EEAD4]">{currentPageMeta.label}</span>
               </div>
 
-              <FontSizeSlider fontSize={fontSize} onChangeFontSize={setFontSize} />
+              <div className="flex flex-wrap items-center gap-3">
+                <LanguageSwitcher />
+                <FontSizeSlider fontSize={fontSize} onChangeFontSize={setFontSize} />
+              </div>
             </div>
           </div>
         )}
@@ -175,10 +192,30 @@ export default function App() {
               onNavigate={navigateTo}
             />
           )}
+
+          {activePage === 'member' && (
+            <MemberPage
+              initialTab={memberTab}
+              seniorMode={isLargeFont}
+              onNavigate={navigateTo}
+            />
+          )}
         </div>
       </main>
 
       <Footer activePage={activePage} onNavigate={navigateTo} />
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <ErrorBoundary>
+      <LanguageProvider>
+        <AuthProvider>
+          <AppShell />
+        </AuthProvider>
+      </LanguageProvider>
+    </ErrorBoundary>
   );
 }
