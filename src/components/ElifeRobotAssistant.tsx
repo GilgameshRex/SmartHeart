@@ -2,6 +2,7 @@ import { ArrowRight, Mic, RotateCcw, Send, Square, Volume2, X } from 'lucide-rea
 import { FormEvent, useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { getPageItems, PageId } from '../data/smartHeartData';
+import { querySiteKnowledge } from '../utils/siteKnowledgeSearch';
 import { speakText } from '../utils/speech';
 
 interface ElifeRobotAssistantProps {
@@ -134,6 +135,24 @@ function ElifeRobotMascot({ className = 'w-10 h-10' }: { className?: string }) {
   );
 }
 
+const API_BASE =
+  (import.meta.env.VITE_API_BASE_URL as string | undefined)?.trim().replace(/\/$/, '') || '';
+
+function isLikelyStaticHost(): boolean {
+  if (API_BASE || typeof window === 'undefined') return false;
+  return (
+    window.location.hostname.endsWith('.github.io') ||
+    window.location.protocol === 'file:'
+  );
+}
+
+class StaticHostUnsupportedError extends Error {
+  constructor() {
+    super('STATIC_HOST_UNSUPPORTED');
+    this.name = 'StaticHostUnsupportedError';
+  }
+}
+
 function getSpeechRecognitionCtor(): SpeechRecognitionConstructor | null {
   if (typeof window === 'undefined') return null;
   const win = window as unknown as {
@@ -162,17 +181,18 @@ function extractHtmlTitle(html: string): string {
 }
 
 async function postJsonWithRetry<T extends { message?: string }>(
-  url: string,
+  endpointPath: string,
   payload: unknown,
   isEn: boolean
 ): Promise<T> {
+  const url = `${API_BASE}${endpointPath}`;
   const retryDelays = [1000, 2000];
   const maxAttempts = retryDelays.length + 1;
 
   for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
     const response = await fetch(url, {
       method: 'POST',
-      credentials: 'include',
+      credentials: API_BASE ? 'omit' : 'same-origin',
       cache: 'no-store',
       headers: {
         'Content-Type': 'application/json',
@@ -185,6 +205,14 @@ async function postJsonWithRetry<T extends { message?: string }>(
     const trimmed = rawText.trim();
     const contentType = response.headers.get('content-type') ?? '';
     const looksLikeHtml = trimmed.startsWith('<') || contentType.includes('text/html');
+
+    // Static hosting (e.g. GitHub Pages nginx returning 405 Not Allowed, or SPA static HTML 404)
+    if (
+      !API_BASE &&
+      (response.status === 405 || (response.status === 404 && looksLikeHtml))
+    ) {
+      throw new StaticHostUnsupportedError();
+    }
 
     if (looksLikeHtml || response.status === 502 || response.status === 503 || response.status === 504) {
       const isCookieCheck =
@@ -211,8 +239,8 @@ async function postJsonWithRetry<T extends { message?: string }>(
 
       throw new Error(
         isEn
-          ? `Xiao-Quan AI could not reach the backend API (${diag}). If you opened a static deployment (like GitHub Pages) or a warming preview, please use the full-stack preview URL or wait a few seconds and retry.`
-          : `小全 AI 無法連線至後端服務（${diag}）。若您目前開啟的是純靜態網址（例如 GitHub Pages），因未包含後端程式將無法呼叫 AI；若在 AI Studio 預覽中，請稍候幾秒或於新分頁重新整理後再試。`
+          ? `Xiao-Quan AI could not reach the backend API (${diag}). Please wait a few seconds and retry.`
+          : `小全 AI 暫時無法連線至後端服務（${diag}），請稍候幾秒後再試一次。`
       );
     }
 
@@ -254,6 +282,9 @@ export default function ElifeRobotAssistant({
   const [isLoading, setIsLoading] = useState(false);
   const [voiceState, setVoiceState] = useState<'idle' | 'recording' | 'transcribing'>('idle');
   const [errorMsg, setErrorMsg] = useState('');
+  const [assistantMode, setAssistantMode] = useState<'auto' | 'static-knowledge'>(() =>
+    isLikelyStaticHost() ? 'static-knowledge' : 'auto'
+  );
   const [messages, setMessages] = useState<ChatMessage[]>(() => [
     {
       id: 'welcome',
@@ -404,13 +435,22 @@ export default function ElifeRobotAssistant({
             );
           }
         } catch (err: unknown) {
-          setErrorMsg(
-            err instanceof Error
-              ? err.message
-              : isEn
-              ? 'Voice transcription failed.'
-              : '語音辨識發生錯誤，請改用文字輸入。'
-          );
+          if (err instanceof StaticHostUnsupportedError) {
+            setAssistantMode('static-knowledge');
+            setErrorMsg(
+              isEn
+                ? 'Voice input on this static site uses your browser speech engine, which is unavailable here. Please use Chrome, Edge, or Safari, or type your question.'
+                : '靜態網頁版的語音輸入需使用瀏覽器內建語音辨識，目前瀏覽器不支援；建議改用 Chrome、Edge 或 Safari，或直接輸入文字提問。'
+            );
+          } else {
+            setErrorMsg(
+              err instanceof Error
+                ? err.message
+                : isEn
+                ? 'Voice transcription failed.'
+                : '語音辨識發生錯誤，請改用文字輸入。'
+            );
+          }
         } finally {
           setVoiceState('idle');
         }
@@ -441,7 +481,17 @@ export default function ElifeRobotAssistant({
     baseInputBeforeVoiceRef.current = input;
 
     const RecognitionCtor = getSpeechRecognitionCtor();
+    const isStaticMode = assistantMode === 'static-knowledge' || isLikelyStaticHost();
+
     if (!RecognitionCtor) {
+      if (isStaticMode) {
+        setErrorMsg(
+          isEn
+            ? 'Voice input on this static site uses your browser speech engine, which is unavailable in this browser. Please use Chrome, Edge, or Safari, or type your question.'
+            : '靜態網頁版的語音輸入需使用瀏覽器內建語音辨識，目前瀏覽器不支援；建議改用 Chrome、Edge 或 Safari，或直接輸入文字提問。'
+        );
+        return;
+      }
       void startMediaRecorderFallback();
       return;
     }
@@ -474,6 +524,15 @@ export default function ElifeRobotAssistant({
           !receivedTranscript &&
           (event.error === 'network' || event.error === 'service-not-allowed')
         ) {
+          if (isStaticMode) {
+            setVoiceState('idle');
+            setErrorMsg(
+              isEn
+                ? 'Browser speech recognition service is unavailable right now. Please try again or type your question.'
+                : '瀏覽器語音辨識服務暫時無法使用，請再試一次或改用文字輸入。'
+            );
+            return;
+          }
           fellBackToRecorder = true;
           void startMediaRecorderFallback();
           return;
@@ -512,6 +571,15 @@ export default function ElifeRobotAssistant({
       recognition.start();
     } catch {
       recognitionRef.current = null;
+      if (isStaticMode) {
+        setVoiceState('idle');
+        setErrorMsg(
+          isEn
+            ? 'Could not start browser voice input. Please type your question.'
+            : '無法啟動瀏覽器語音輸入，請直接以文字輸入提問。'
+        );
+        return;
+      }
       void startMediaRecorderFallback();
     }
   };
@@ -539,6 +607,19 @@ export default function ElifeRobotAssistant({
     setInput('');
     setErrorMsg('');
     setIsLoading(true);
+
+    if (assistantMode === 'static-knowledge') {
+      const localAnswer = querySiteKnowledge(trimmed, lang, historyPayload);
+      const botMsg: ChatMessage = {
+        id: `bot-${Date.now()}`,
+        role: 'assistant',
+        text: localAnswer.reply,
+        suggestedPage: localAnswer.suggestedPage,
+      };
+      setMessages((prev) => [...prev, botMsg]);
+      setIsLoading(false);
+      return;
+    }
 
     try {
       const data = await postJsonWithRetry<{
@@ -569,6 +650,19 @@ export default function ElifeRobotAssistant({
 
       setMessages((prev) => [...prev, botMsg]);
     } catch (err: unknown) {
+      if (err instanceof StaticHostUnsupportedError) {
+        setAssistantMode('static-knowledge');
+        const localAnswer = querySiteKnowledge(trimmed, lang, historyPayload);
+        const botMsg: ChatMessage = {
+          id: `bot-${Date.now()}`,
+          role: 'assistant',
+          text: localAnswer.reply,
+          suggestedPage: localAnswer.suggestedPage,
+        };
+        setMessages((prev) => [...prev, botMsg]);
+        return;
+      }
+
       const msg =
         err instanceof Error
           ? err.message
@@ -618,7 +712,13 @@ export default function ElifeRobotAssistant({
                   {isEn ? 'Xiao-Quan AI' : '小全 AI'}
                 </p>
                 <p className="text-xs text-[#5EEAD4] truncate">
-                  {isEn ? 'Site Knowledge Q&A Helper' : '網站內容問答小幫手'}
+                  {assistantMode === 'static-knowledge'
+                    ? isEn
+                      ? 'Site Knowledge Search (Static Mode)'
+                      : '站內知識庫問答模式（靜態網站版）'
+                    : isEn
+                    ? 'Site Knowledge Q&A Helper'
+                    : '網站內容問答小幫手'}
                 </p>
               </div>
             </div>
