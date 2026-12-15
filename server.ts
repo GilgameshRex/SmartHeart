@@ -61,6 +61,10 @@ async function startServer() {
   const app = express();
   app.use(express.json({ limit: '6mb' }));
 
+  app.get('/api/health', (_req, res) => {
+    res.json({ ok: true });
+  });
+
   app.post('/api/assistant', async (req, res) => {
     const apiKey = process.env.GEMINI_API_KEY;
     if (!apiKey) {
@@ -133,7 +137,7 @@ async function startServer() {
 
       const systemInstruction =
         lang === 'en'
-          ? `You are "Xiao-Quan AI" (小全 AI), a warm, cute, helpful ELife (全國電子) SmartPlanner AI service robot living in the bottom-left corner of the website.
+          ? `You are "Xiao-Quan AI" (小全 AI), a warm, cute, helpful SmartPlanner AI service robot living in the bottom-left corner of the website.
 Answer user questions strictly grounded in the SmartPlanner knowledge base below.
 Be friendly, concise, plain-spoken (easy for seniors 65+ and families to read, max ~140 words), and respond in English.
 Never fabricate unverified discounts, prices, or live store stock beyond what is in the knowledge base; remind users that official subsidies follow government rules and live store SKUs can be checked on elifemall.com.tw.
@@ -141,7 +145,7 @@ Also pick the single most helpful website page ID ("suggestedPage") for the user
 
 [Website Knowledge Base]
 ${SMARTPLANNER_KNOWLEDGE_BASE}`
-          : `你是「小全 AI」，全國電子 SmartPlanner 智慧生活顧問平台左下角的可愛客服小機器人。
+          : `你是「小全 AI」，SmartPlanner 智慧生活顧問平台左下角的可愛客服小機器人。
 請嚴格根據下方網站知識庫回答使用者的問題，語氣親切溫暖、用詞淺白易懂（讓 65 歲以上長輩也能輕鬆看懂，精簡在 180 字內），並以繁體中文回覆。
 切勿編造知識庫中沒有的折扣、型號或保證通過的補助金額；若問到補助或試營運指標，請温和提醒「實際資格依主管機關規定／營運驗證為準」，若問到最新庫存優惠可引導參考全國電子官網或「品牌商品」頁。
 同時請在 suggestedPage 欄位選出最適合引導使用者前往的網站頁面 ID（home、journey、quiz、planner、pricing、catalog 或 none）。
@@ -305,6 +309,13 @@ User Question: ${userMessage}`;
             : '暫時無法辨識語音內容，請改用文字輸入或再試一次。',
       });
     }
+  });
+
+  app.use('/api', (_req, res) => {
+    res.status(404).json({
+      error: 'API_NOT_FOUND',
+      message: 'Requested API endpoint does not exist.',
+    });
   });
 
   if (!IS_PROD) {

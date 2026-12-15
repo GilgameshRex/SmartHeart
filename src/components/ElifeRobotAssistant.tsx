@@ -60,8 +60,8 @@ const QUICK_QUESTIONS_BY_LANG = {
 
 function getWelcomeText(isEn: boolean) {
   return isEn
-    ? 'Hi! I am Xiao-Quan AI, your ELife SmartPlanner robot. Type or tap the microphone to ask me anything about our 5-step service, pricing, Home++ lighting, rentals, or appliances!'
-    : '您好！我是全國電子 SmartPlanner 的可愛小幫手「小全 AI」！您可以打字或點擊輸入框旁的麥克風語音提問，不論是五步流程、連網設定費用、$800 場勘折抵、Home++ 智慧照明、電器租賃或品牌推薦，我都可以幫忙解答喔！';
+    ? 'Hi! I am Xiao-Quan AI, your SmartPlanner robot helper. Type or tap the microphone to ask me anything about our 5-step service, pricing, Home++ lighting, rentals, or appliances!'
+    : '您好！我是 SmartPlanner 的可愛小幫手「小全 AI」！您可以打字或點擊輸入框旁的麥克風語音提問，不論是五步流程、連網設定費用、$800 場勘折抵、Home++ 智慧照明、電器租賃或品牌推薦，我都可以幫忙解答喔！';
 }
 
 function ElifeRobotMascot({ className = 'w-10 h-10' }: { className?: string }) {
@@ -154,6 +154,63 @@ function blobToBase64(blob: Blob): Promise<string> {
     reader.onerror = () => reject(new Error('Failed reading audio recording'));
     reader.readAsDataURL(blob);
   });
+}
+
+async function postJsonWithRetry<T extends { message?: string }>(
+  url: string,
+  payload: unknown,
+  isEn: boolean
+): Promise<T> {
+  const maxAttempts = 2;
+
+  for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify(payload),
+    });
+
+    const rawText = await response.text();
+    const trimmed = rawText.trim();
+    const looksLikeHtml = trimmed.startsWith('<') || response.headers.get('content-type')?.includes('text/html');
+
+    if (looksLikeHtml || response.status === 502 || response.status === 503 || response.status === 504) {
+      if (attempt < maxAttempts - 1) {
+        await new Promise((resolve) => window.setTimeout(resolve, 900));
+        continue;
+      }
+      throw new Error(
+        isEn
+          ? 'Xiao-Quan AI cannot reach the backend service right now (it may be waking up, or this preview is running in static-only mode). Please try again in a few seconds.'
+          : '小全 AI 暫時無法連線到後端 AI 服務（可能正在啟動中，或目前開啟的是純靜態網頁網址）。請稍候幾秒後再試一次，或使用支援完整後端的預覽網址。'
+      );
+    }
+
+    let parsed: T;
+    try {
+      parsed = JSON.parse(trimmed || '{}') as T;
+    } catch {
+      throw new Error(
+        isEn
+          ? 'Received an unexpected response format from the server. Please try again.'
+          : '伺服器回傳格式異常，請稍後再試一次。'
+      );
+    }
+
+    if (!response.ok) {
+      throw new Error(
+        parsed.message ||
+          (isEn ? 'Unable to complete your request right now.' : '目前無法完成請求，請稍後再試。')
+      );
+    }
+
+    return parsed;
+  }
+
+  throw new Error(isEn ? 'Request timed out. Please retry.' : '連線逾時，請再試一次。');
 }
 
 export default function ElifeRobotAssistant({
@@ -299,22 +356,15 @@ export default function ElifeRobotAssistant({
 
         try {
           const audioBase64 = await blobToBase64(audioBlob);
-          const response = await fetch('/api/transcribe', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
+          const data = await postJsonWithRetry<{ text?: string; message?: string }>(
+            '/api/transcribe',
+            {
               audioBase64,
               mimeType: audioBlob.type || 'audio/webm',
               lang,
-            }),
-          });
-          const data = (await response.json()) as { text?: string; message?: string };
-          if (!response.ok) {
-            throw new Error(
-              data.message ||
-                (isEn ? 'Could not transcribe audio.' : '語音轉文字失敗，請再試一次。')
-            );
-          }
+            },
+            isEn
+          );
           const transcript = (data.text ?? '').trim();
           if (transcript) {
             const prefix = baseInputBeforeVoiceRef.current.trim();
@@ -464,29 +514,20 @@ export default function ElifeRobotAssistant({
     setIsLoading(true);
 
     try {
-      const response = await fetch('/api/assistant', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+      const data = await postJsonWithRetry<{
+        reply?: string;
+        suggestedPage?: PageId | 'none';
+        message?: string;
+      }>(
+        '/api/assistant',
+        {
           message: trimmed,
           lang,
           activePage,
           history: historyPayload,
-        }),
-      });
-
-      const data = (await response.json()) as {
-        reply?: string;
-        suggestedPage?: PageId | 'none';
-        message?: string;
-      };
-
-      if (!response.ok) {
-        throw new Error(
-          data.message ||
-            (isEn ? 'Failed to get a response from Xiao-Quan AI.' : '無法取得小全 AI 回覆。')
-        );
-      }
+        },
+        isEn
+      );
 
       const botMsg: ChatMessage = {
         id: `bot-${Date.now()}`,
@@ -538,7 +579,7 @@ export default function ElifeRobotAssistant({
       {/* Expandable Bottom-Left Chat Window */}
       {isOpen && (
         <aside
-          aria-label={isEn ? 'ELife Xiao-Quan AI Assistant' : '全國電子小全 AI 對話視窗'}
+          aria-label={isEn ? 'Xiao-Quan AI Assistant' : '小全 AI 對話視窗'}
           className="fixed bottom-20 left-4 sm:bottom-24 sm:left-5 z-50 w-[calc(100vw-2rem)] sm:w-[400px] max-h-[72vh] rounded-2xl bg-[#0D1822] border border-slate-700 shadow-2xl flex flex-col overflow-hidden text-slate-100"
         >
           {/* Robot Panel Header */}
@@ -547,7 +588,7 @@ export default function ElifeRobotAssistant({
               <ElifeRobotMascot className="w-9 h-9 shrink-0" />
               <div className="min-w-0">
                 <p className="text-sm font-bold text-white truncate">
-                  {isEn ? 'ELife Xiao-Quan AI' : '全國電子 小全 AI'}
+                  {isEn ? 'Xiao-Quan AI' : '小全 AI'}
                 </p>
                 <p className="text-xs text-[#5EEAD4] truncate">
                   {isEn ? 'Site Knowledge Q&A Helper' : '網站內容問答小幫手'}
@@ -773,11 +814,11 @@ export default function ElifeRobotAssistant({
         aria-label={
           isOpen
             ? isEn
-              ? 'Close ELife Xiao-Quan AI'
-              : '關閉全國電子小全 AI'
+              ? 'Close Xiao-Quan AI'
+              : '關閉小全 AI'
             : isEn
-            ? 'Open ELife Xiao-Quan AI'
-            : '開啟全國電子小全 AI'
+            ? 'Open Xiao-Quan AI'
+            : '開啟小全 AI'
         }
         className="btn-float fixed bottom-4 left-4 sm:bottom-5 sm:left-5 z-40 h-14 px-3.5 rounded-2xl bg-[#0D1822]/95 border border-[#2DD4BF]/60 hover:border-[#5EEAD4] shadow-2xl inline-flex items-center gap-2.5 text-white cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5EEAD4]"
       >
@@ -785,11 +826,11 @@ export default function ElifeRobotAssistant({
         <span className="text-sm font-bold tracking-tight whitespace-nowrap shrink-0">
           {isOpen
             ? isEn
-              ? 'Close AI'
+              ? 'Close Xiao-Quan AI'
               : '收合小全 AI'
             : isEn
             ? 'Xiao-Quan AI'
-            : '問問小全 AI'}
+            : '小全 AI'}
         </span>
       </button>
     </>
