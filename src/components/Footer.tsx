@@ -12,7 +12,7 @@ export default function Footer({ activePage, onNavigate }: FooterProps) {
   const pageItems = getPageItems(lang);
 
   return (
-    <footer className="bg-[#080F15] text-slate-300 py-12 border-t border-slate-800/80">
+    <footer className="bg-[#080F15] text-slate-300 pt-12 pb-24 sm:pb-20 border-t border-slate-800/80">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
           <p className="text-lg font-bold text-white tracking-tight">

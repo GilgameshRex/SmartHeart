@@ -1,6 +1,7 @@
 import { ArrowLeft } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import CatalogSection from './components/CatalogSection';
+import ElifeRobotAssistant from './components/ElifeRobotAssistant';
 import ErrorBoundary from './components/ErrorBoundary';
 import FontSizeSlider from './components/FontSizeSlider';
 import Footer from './components/Footer';
@@ -208,6 +209,12 @@ function AppShell() {
       </main>
 
       <Footer activePage={activePage} onNavigate={navigateTo} />
+
+      <ElifeRobotAssistant
+        activePage={activePage}
+        seniorMode={isLargeFont}
+        onNavigate={navigateTo}
+      />
     </div>
   );
 }

@@ -1,6 +1,10 @@
 {
   "name": "SmartHeart 智慧生活顧問平台",
   "description": "全國電子 SmartHeart 智慧生活顧問平台原型：整合 OMO 五步顧問旅程、3 分鐘居家情境測驗、SmartPlanner 三級分流體驗、全屋連網設定（上限 15 台 / $3,200）、Home++ 全屋智慧照明整合與門市電器租賃服務。",
-  "requestFramePermissions": [],
-  "majorCapabilities": []
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }
