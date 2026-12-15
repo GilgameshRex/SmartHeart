@@ -1,4 +1,4 @@
-export type PageId = 'home' | 'journey' | 'quiz' | 'planner' | 'pricing';
+export type PageId = 'home' | 'journey' | 'quiz' | 'planner' | 'pricing' | 'catalog';
 
 export const PAGE_ITEMS: {
   id: PageId;
@@ -35,6 +35,12 @@ export const PAGE_ITEMS: {
     label: '計費試算',
     shortLabel: '計費試算',
     description: '連網費、智慧照明與電器租賃',
+  },
+  {
+    id: 'catalog',
+    label: '品牌商品',
+    shortLabel: '品牌商品',
+    description: '全國電子合作品牌與價格篩選',
   },
 ];
 

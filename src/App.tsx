@@ -1,5 +1,6 @@
 import { ArrowLeft } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
+import CatalogSection from './components/CatalogSection';
 import ErrorBoundary from './components/ErrorBoundary';
 import FontSizeSlider from './components/FontSizeSlider';
 import Footer from './components/Footer';
@@ -13,13 +14,14 @@ import SmartPlannerSection, { PlannerAddOnChoice } from './components/SmartPlann
 import { LanguageProvider, useLanguage } from './contexts/LanguageContext';
 import { getPageItems, PackageKey, PageId, QuizState } from './data/smartHeartData';
 
-const VALID_PAGES = new Set<PageId>(['home', 'journey', 'quiz', 'planner', 'pricing']);
+const VALID_PAGES = new Set<PageId>(['home', 'journey', 'quiz', 'planner', 'pricing', 'catalog']);
 
 const PAGE_BAR_THEMES: Record<Exclude<PageId, 'home'>, string> = {
   journey: 'bg-[#102329] border-teal-900/60',
   quiz: 'bg-[#1C1A17] border-amber-900/50',
   planner: 'bg-[#131C2B] border-slate-700/70',
   pricing: 'bg-[#111E1A] border-emerald-900/50',
+  catalog: 'bg-[#161829] border-indigo-900/50',
 };
 
 function getPageFromHash(): PageId {
@@ -117,6 +119,15 @@ function AppShell() {
     navigateTo('pricing');
   };
 
+  const handleSelectCatalogPackage = (recommendedPackage: PackageKey) => {
+    setPlannerExternalConfig((prev) => ({
+      ...prev,
+      packageKey: recommendedPackage,
+      version: prev.version + 1,
+    }));
+    navigateTo('planner');
+  };
+
   const currentPageMeta = pageItems.find((p) => p.id === activePage) ?? pageItems[0];
 
   return (
@@ -182,6 +193,14 @@ function AppShell() {
             <PricingCalculatorSection
               seniorMode={isLargeFont}
               syncedPricing={syncedPricing}
+              onNavigate={navigateTo}
+            />
+          )}
+
+          {activePage === 'catalog' && (
+            <CatalogSection
+              seniorMode={isLargeFont}
+              onSelectForPlanner={handleSelectCatalogPackage}
               onNavigate={navigateTo}
             />
           )}

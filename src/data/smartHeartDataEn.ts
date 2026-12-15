@@ -45,6 +45,12 @@ export const PAGE_ITEMS_EN: {
     shortLabel: 'Pricing',
     description: 'Setup cap, Home++ lighting, and rentals',
   },
+  {
+    id: 'catalog',
+    label: 'Brands & Products',
+    shortLabel: 'Catalog',
+    description: 'Search ELife brands, types, and price tiers',
+  },
 ];
 
 export const OMO_STEPS_EN: OmoStep[] = [

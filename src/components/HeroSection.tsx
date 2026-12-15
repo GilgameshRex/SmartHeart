@@ -408,7 +408,7 @@ export default function HeroSection({ fontSize, onChangeFontSize, onNavigate }: 
                 : '亦可隨時透過上方「選單」切換頁面'}
             </p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
             {quickPages.map((item, idx) => (
               <button
                 key={item.id}
