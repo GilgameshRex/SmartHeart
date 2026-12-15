@@ -156,16 +156,24 @@ function blobToBase64(blob: Blob): Promise<string> {
   });
 }
 
+function extractHtmlTitle(html: string): string {
+  const match = html.match(/<title[^>]*>([^<]+)<\/title>/i);
+  return match ? match[1].trim().slice(0, 50) : '';
+}
+
 async function postJsonWithRetry<T extends { message?: string }>(
   url: string,
   payload: unknown,
   isEn: boolean
 ): Promise<T> {
-  const maxAttempts = 2;
+  const retryDelays = [1000, 2000];
+  const maxAttempts = retryDelays.length + 1;
 
   for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
     const response = await fetch(url, {
       method: 'POST',
+      credentials: 'include',
+      cache: 'no-store',
       headers: {
         'Content-Type': 'application/json',
         Accept: 'application/json',
@@ -175,17 +183,36 @@ async function postJsonWithRetry<T extends { message?: string }>(
 
     const rawText = await response.text();
     const trimmed = rawText.trim();
-    const looksLikeHtml = trimmed.startsWith('<') || response.headers.get('content-type')?.includes('text/html');
+    const contentType = response.headers.get('content-type') ?? '';
+    const looksLikeHtml = trimmed.startsWith('<') || contentType.includes('text/html');
 
     if (looksLikeHtml || response.status === 502 || response.status === 503 || response.status === 504) {
+      const isCookieCheck =
+        response.url.includes('__cookie_check') ||
+        response.url.includes('applet-auth-bridge') ||
+        trimmed.includes('Cookie check') ||
+        trimmed.includes('requestStorageAccess');
+
+      if (isCookieCheck) {
+        throw new Error(
+          isEn
+            ? 'Your browser blocked preview iframe cookies needed for AI calls. Please click "Open in New Tab" at the top-right of the preview (or allow cookies) and try again.'
+            : '瀏覽器目前封鎖了預覽視窗的驗證 Cookie，導致無法呼叫小全 AI。請點擊預覽右上角「在新分頁開啟」，或允許瀏覽器 Cookie 後再提問即可！'
+        );
+      }
+
       if (attempt < maxAttempts - 1) {
-        await new Promise((resolve) => window.setTimeout(resolve, 900));
+        await new Promise((resolve) => window.setTimeout(resolve, retryDelays[attempt]));
         continue;
       }
+
+      const htmlTitle = extractHtmlTitle(trimmed);
+      const diag = htmlTitle ? `HTTP ${response.status} · ${htmlTitle}` : `HTTP ${response.status}`;
+
       throw new Error(
         isEn
-          ? 'Xiao-Quan AI cannot reach the backend service right now (it may be waking up, or this preview is running in static-only mode). Please try again in a few seconds.'
-          : '小全 AI 暫時無法連線到後端 AI 服務（可能正在啟動中，或目前開啟的是純靜態網頁網址）。請稍候幾秒後再試一次，或使用支援完整後端的預覽網址。'
+          ? `Xiao-Quan AI could not reach the backend API (${diag}). If you opened a static deployment (like GitHub Pages) or a warming preview, please use the full-stack preview URL or wait a few seconds and retry.`
+          : `小全 AI 無法連線至後端服務（${diag}）。若您目前開啟的是純靜態網址（例如 GitHub Pages），因未包含後端程式將無法呼叫 AI；若在 AI Studio 預覽中，請稍候幾秒或於新分頁重新整理後再試。`
       );
     }
 
@@ -195,8 +222,8 @@ async function postJsonWithRetry<T extends { message?: string }>(
     } catch {
       throw new Error(
         isEn
-          ? 'Received an unexpected response format from the server. Please try again.'
-          : '伺服器回傳格式異常，請稍後再試一次。'
+          ? `Received an unexpected response format (HTTP ${response.status}). Please try again.`
+          : `伺服器回傳格式異常（HTTP ${response.status}），請稍後再試一次。`
       );
     }
 
